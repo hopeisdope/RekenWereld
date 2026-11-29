@@ -1,128 +1,153 @@
 # Plan: vermenigvuldigen (tafel van 2) in RekenWereld
 
-Status: **voorstel, nog niet gebouwd**. Eerst akkoord op de open vragen onderaan.
+Status: **voorstel v2, nog niet gebouwd** (bijgewerkt na review). Eerst akkoord op de open
+vragen onderaan.
 
 ## Doel
 
-Het kind leert in groep 3 de eerste keersommen, te beginnen met de tafel van 2. In RekenWereld
-komt daarvoor een nieuwe missie die opbouwt van concreet naar abstract:
+Het kind leert in groep 3 de eerste keersommen, te beginnen met de tafel van 2. Formeel
+vermenigvuldigen hoort bij groep 4; in groep 3 is het informeel, dus licht houden. Een nieuwe
+missie bouwt op van concreet naar abstract:
 
-1. **Groepjes tellen**: 3 nestjes met elk 2 eieren → hoeveel eieren samen?
-2. **Tellen met sprongen van 2**: 2, 4, 6, ?, 10 (de telrij van de tafel)
-3. **Keersom**: `3 × 2 = ?`, alleen getallen; bij een fout komen de nestjes terug als hint
+1. **Groepjes tellen**: 3 nestjes met elk 2 eieren → hoeveel eieren samen? Onder de nestjes
+   `2 + 2 + 2` (herhaald optellen, `+` kent het kind al).
+2. **Tellen met sprongen van 2**: 2, 4, 6, ?, 10 — met een nestje onder elke tegel.
+3. **Keersom**: `3 × 2 = ?`, alleen getallen; bij een fout komen de nestjes terug als hint.
 
 Zoals in de rest van het spel: geen tijdsdruk, altijd minstens één ster, te spelen zonder lezen
 (beeld + getallen + wijzende hand), voorbeeld vóór elke nieuwe soort opdracht.
 
 ## Didactische keuzes
 
-- **Notatie**: `3 × 2` = "3 groepjes van 2" (vermenigvuldiger eerst, zoals op de meeste
-  Nederlandse scholen). Het ×-teken wordt in het voorbeeld geïntroduceerd: eerst de nestjes,
-  dan verschijnt de som eronder.
-- **Getallen blijven ≤ 20** (het getalbereik van groep 3). Tafel van 2 gaat tot `10 × 2 = 20`.
-- **Telbare voorwerpen** zijn één ding per plaatje (🥚). Het nestje/doosje is een eigen SVG/CSS-vorm,
-  géén emoji met eieren erin (🪺 toont al eieren → dubbel tellen).
-- **Hint bij een fout**: onder elk nestje verschijnt het tussentotaal (2, 4, 6 …): zo ziet het
-  kind de sprongen van 2 in plaats van één voor één te tellen.
-- **Afleiders** (veelgemaakte fouten): één groepje te veel/te weinig (antwoord ± 2), optellen in
-  plaats van keer (`3 + 2`), ± 1 (tel-fout).
+- **Notatie**: `3 × 2` = "3 groepjes van 2" (vermenigvuldiger eerst; zie open vraag 3).
+  Het ×-teken komt pas in ronde 2/3; in ronde 1 staat `2 + 2 + 2` onder de nestjes.
+- **Getallen blijven ≤ 20** (het getalbereik van groep 3). Tafel van 2 tot `10 × 2 = 20`.
+- **Telbare voorwerpen** zijn één ding per plaatje (🥚). Het nestje is een eigen SVG-vorm,
+  géén 🪺 (toont al eieren → dubbel tellen).
+- **Eén beeld voor groepjes en telrij**: nestje met `stap` eieren, met het lopende totaal
+  (2, 4, 6 …). Dat is de hint bij een keersom én het concrete beeld bij de telrij.
+- **Afleiders keersom**: aantal groepjes (`a`, heel gangbare fout), de groepsgrootte (`b`),
+  `a + b` (optellen i.p.v. keer), antwoord ± 2 (een groepje te veel/weinig), ± 1 (tel-fout).
+- **Afleiders telrij**: ± 1 en ± stap. Níet de `missing`-afleider `a + b + 2` hergebruiken.
+- **Voorbeelden**: `3 × 2`, `4 × 2`, `2 × 2` (eerste voorbeeld `3 × 2`: bij `2 × 2` zijn
+  groepjes en grootte niet te onderscheiden). Telrij: `2,4,?,8` / `4,6,?,10` / `6,8,?,12`.
 
 ## Niveaus (alleen in `src/math/skills.ts`)
 
-| Vaardigheid | Niveau 0 | Niveau 1 | Niveau 2 |
-|---|---|---|---|
-| `multiply` (groepjes / keersom) | tafel van 2, × 1–5 | tafel van 2, × 1–10 | tafels 2, 5 en 10 met uitkomst ≤ 20 |
-| `skipCount` (telrij met sprongen) | sprongen van 2, rij van 4, tot 10 | sprongen van 2, rij van 5, tot 20 | sprongen van 2, 5 of 10, tot 20 |
+Bewust **twee** niveaus per vaardigheid. Een derde niveau (tafels 5 en 10) zou bereikbaar zijn via
+`ADAPTIVE_RULES.maxShift = 1` en "Moeilijker" in het oudergedeelte, zonder voorbeeld of
+introductie. Dat komt pas met een eigen ronde of missie.
 
-`SkillLevel` krijgt twee optionele velden: `tables?: readonly number[]` (welke tafels) en
-`step?: number` (sprong in de telrij). Niveau 2 is alleen bereikbaar via de adaptieve regels of
-de ouderinstelling ("Moeilijker"); de leerlijn zelf blijft bij de tafel van 2.
+| Vaardigheid | Niveau 0 | Niveau 1 |
+|---|---|---|
+| `multiply` | tafel van 2, × 1–5 (uitkomst ≤ 10), 3 keuzes | tafel van 2, × 1–10 (uitkomst ≤ 20), 4 keuzes |
+| `skipCount` | sprongen van 2, rij van 4, ≤ 12, 3 keuzes | sprongen van 2, rij van 5, ≤ 20, 4 keuzes |
+
+- `SkillLevel` krijgt `step?: number` en `maxFactor?: number`. `min`/`max` gaan voor beide over de
+  **uitkomst** (dan valt de antwoordkeuze vanzelf binnen bereik); `choices` per niveau verplicht.
+- Telrijen beginnen bij `step` (2, 4, 6 …), nooit bij 0, zodat er nooit "?, 2, 4" met antwoord 0
+  staat. Grens: `start + (lengte − 1) · stap ≤ max`.
 
 ## Lagen en bestanden
 
 ### 1. `src/math` (puur, volledig unit-getest)
-- `types.ts`: `Operation` + `'multiply' | 'skipCount'`.
+- `types.ts`: `Operation` + `'multiply' | 'skipCount'`. Eigen bewerkingen (niet `missing`),
+  omdat `skillOf` terugvalt op `exercise.operation` (`missions/build.ts:22`).
   Operands: multiply `[groepen, grootte]`, skipCount `[start, gatIndex, lengte, stap]`.
-- `generate.ts`: `makeMultiplication(rng, { tables, minFactor, maxFactor, max })` en
-  `makeSkipCount(rng, { step, length, max })` (rij begint op een veelvoud van de stap; gat
-  niet altijd aan het eind, net als `makeMissing`).
+- `generate.ts`: `makeMultiplication(rng, { table, maxFactor })`; telrij via een gedeelde
+  generator met `makeMissing` (`step = 1` standaard) maar met de bewerking `skipCount`.
 - `skills.ts`: `SkillId` + `multiply`, `skipCount`; niveaus; `generateExercise`;
-  `didacticDistractors` (± stap, ± 1, a + b); `choicesFor` blijft binnen 0–20.
-- `check.ts`: `solveSteps` voor beide bewerkingen (voor `isConsistent`).
+  `didacticDistractors`; `choicesFor` binnen het niveaubereik.
+- `check.ts`: `solve()` / `solveSteps()` voor beide bewerkingen.
 
-### 2. `src/missions` (puur)
-- `getallenbos.ts`: vierde missie **`kippenhok`** ("Het kippenhok", thema `'eggs'`, kaarticoon 🐔).
-  - Ronde 1 – Groepjes van 2 (concreet): `multiply` niveau 0 ×4, `skipCount` niveau 0 ×2
-  - Ronde 2 – Sprongen van 2: `skipCount` 0/1 concreet + abstract, `multiply` niveau 1 concreet
-  - Ronde 3 – Keersommen: `multiply` niveau 0/1 abstract (nestjes alleen als hint)
-  - Beloningen: drie nieuwe dieren die nog niet in de verzameling staan (bv. 🐓 🐣 🦉 — 🦉 kan
-    verwarren met de mascotte, dus liever 🐥/🦢/🐇; zie open vragen).
+### 2. Lijsten die TypeScript niet bewaakt (anders verdwijnen data stil)
+- `state/mastery.ts:139` `SKILL_IDS` → afleiden van `Object.keys(SKILLS)`. Anders gaan de
+  statistieken en ouderinstellingen van de nieuwe vaardigheden bij elke herstart verloren.
+- `state/settings.ts:33` `PROMPTS` → afleiden van de vaardigheden + `jump`/`jumpBack`. Anders
+  vergeet de app dat een voorbeeld al gezien is (voorbeeld bij elke start opnieuw).
+- `state/report.ts:7` `SKILL_ORDER` → `skipCount`, `multiply` erbij, **pas in de missie-commit**
+  (anders ziet de ouder twee lege rijen voor iets wat nog niet bestaat).
+- Tests: per `SkillId` een round-trip door `parseSkillStats`, per `PromptKind` door `parseSettings`.
+
+### 3. `src/missions` (puur)
 - `types.ts`: `Theme` + `'eggs'`.
-- `map.ts`: node voor `kippenhok` (rechtsboven, over de rivier) + het pad verlengd.
-- `demos.ts`: `EXAMPLES` voor `multiply` en `skipCount` (drie elk, verschillende antwoorden,
-  bv. `2×2=4`, `3×2=6`, `1×2=2`; rij `2,4,?,8`) + `SKILL_FOR`/`answerOf`.
-- Ontgrendelen: zoals de andere missies, na ronde 1 van `rivier` (regel in `state/world.ts`
-  hoeft niet te veranderen). **Zie open vraag 2** voor eerder vrijgeven.
-
-### 3. `src/state`
-- `report.ts`: `SKILL_ORDER` + `skipCount`, `multiply` (na `makeTen`).
-- Opslag: nieuwe vaardigheden en missie zijn alleen nieuwe sleutels; `parseSkillStats` loopt al
-  over `SKILL_IDS`, oude data blijft geldig → **geen** `SCHEMA_VERSION`-ophoging nodig.
-  Wel een unit-test die een opgeslagen v2-bestand van vóór deze wijziging laadt.
+- `demos.ts`: `EXAMPLES` en `SKILL_FOR` voor beide; `answerOf` vervangen door `solve()` uit
+  `math/check.ts` (nu valt een onbekende bewerking stil terug op `o[0]`).
+- `getallenbos.ts`: vierde missie **`kippenhok`** ("Het kippenhok", thema `'eggs'`, kaarticoon 🐔).
+  - Ronde 1 – Groepjes van 2: alleen `multiply` niveau 0, concreet, met `2 + 2 + 2` (één nieuw voorbeeld)
+  - Ronde 2 – Sprongen van 2: `skipCount` 0/1 concreet + abstract, en `multiply` niveau 0/1 concreet
+  - Ronde 3 – Keersommen: `multiply` niveau 0/1 abstract (nestjes alleen als hint)
+  - Beloningen: 🐥 🐇 🐑 (niet 🐓 naast het kaarticoon 🐔, niet 🦢 naast 🦆)
+- `map.ts`: node `kippenhok` op concrete coördinaten **rond (74, 24)**: de rivier (y ≈ 6–26 over de
+  hele breedte) wordt aangepast of er komt een brug als decor; de 🌲 op (92, 34) schuift op. Pad
+  verlengd vanaf `rivier` (32, 28). Controle op screenshots: node, sterren en uil niet in de rivier
+  of buiten de kaart.
+- Ontgrendelen: na ronde 1 van `rivier`, zoals nu (zie open vraag 2). Wie alles al klaar heeft,
+  ziet de missie meteen open (zonder ontgrendel-animatie); acceptabel.
 
 ### 4. `src/presentation`
-- `visuals.ts`:
-  - `multiply`: rij nestjes (SVG-vormpje), in elk `grootte` × 🥚; max 10 nestjes →
-    2 rijen van 5 op iPad mini staand. Bij hint: tussentotaal onder elk nestje.
-    Abstract: alleen `3 × 2 = ?`.
-  - `skipCount`: hergebruikt de `number-path` van `missing`, met `+2` i.p.v. `+1` als hint.
-- `texts.ts`: korte teksten/spraak ("Hoeveel eieren zijn het samen?", "Welk getal mist?").
-- `screens/parent.ts`: niets extra; de rijen komen uit `parentReport`.
-- Bediening: alleen bestaande `choice` (geen nieuwe `Interaction`). Sprongen van 2 op de
-  getallenlijn en eieren in nestjes slepen zijn een latere fase (zie onder).
-- CSS: nestjes, ≥ 88 px antwoordknoppen (bestaand), `reducedMotion()` gerespecteerd.
+- `visuals.ts`: `THEME_EMOJI` + `eggs`; `nestSvg()`; cases `multiply` (nestjes, in ronde 1 met
+  `2 + 2 + 2`, abstract `3 × 2 = ?`, hint = lopende totalen) en `skipCount` (de `number-path`,
+  concreet met een nestje onder elke tegel; hint `+${stap}` i.p.v. de vaste `'+1'`).
+  Tien nestjes = 2 rijen van 5 op iPad mini staand.
+- `texts.ts`: `THING` + `eggs`; `promptText`/`hintText` voor beide ("3 groepjes van 2" of
+  "3 keer 2", zie open vraag 3).
+- `style.css`: nestjes; `.node[data-mission='kippenhok'] .node-icon`; de verzameling met 12 dieren
+  (op 744 px staand twee regels → de kaartmaat `calc(100vh - 290px)` nakijken).
+- Bediening: alleen de bestaande `choice` (geen nieuwe `Interaction`); `reducedMotion()` volgt.
 
 ### 5. Tests
-- Unit: generators (bereik, tafels, nooit > 20, consistent), afleiders, demos (geen
-  herhaling van getallen, ook voorbeeld → zelf → eerste opdracht), `buildRoundTasks` voor
-  `kippenhok`, world-status met 4 missies, rapport, laden van oude opslag.
-- e2e `helpers.cjs` → `visualAnswer`: nestjes tellen; `×` in de vergelijking; skipCount-rij
-  (tegels met stap).
-- e2e verwachtingen bijwerken: `available,locked,locked` → `…,locked` (4 missies) in
-  `nonreading.cjs` en `progress.cjs`; "9/9 sterren/dieren" → 12/12; lijsten met missie-ids
-  in `nonreading.cjs` en `touch.cjs` uitbreiden.
-- Screenshots iPad (744×1133) en iPad mini, staand en liggend: 10 nestjes passen zonder
-  zijwaarts scrollen.
+- Unit (nieuw): generators (bereik, uitkomst ≤ max, telrij-grens, start ≥ stap), afleiders,
+  `isConsistent`, demos (geen herhaling van getallen), `buildRoundTasks` voor `kippenhok`,
+  round-trips uit punt 2, laden van een opgeslagen v2-bestand van vóór deze wijziging.
+- Unit (bestaand, bijwerken): `missions.test.ts:9` (lijst met ids), `mastery.test.ts:165-166`
+  (12 dieren, 12 rijen), `world.test.ts:62-64` + `prog()`-helper (4 missies),
+  `guidance.test.ts:12` (`KINDS`), `skills.test.ts:20` (grenstest per vaardigheid, nu zonder default).
+- e2e `helpers.cjs` → `visualAnswer`: nestjes tellen; `×` in de regex; telrij met de stap
+  afgeleid uit twee zichtbare tegels (nu vorige + 1).
+- e2e verwachtingen: `nonreading.cjs:34,80,123`, `progress.cjs:126,171` (4 statussen),
+  9/9 → 12/12, missielijsten in `nonreading.cjs:104` en `touch.cjs:137`.
+- Screenshots iPad (744×1133) en iPad mini, staand en liggend.
 
 ### 6. Documentatie
-`WORKLIST.md`, `HANDOFF.md`, `IMPLEMENTATION_PLAN.md` (nieuwe fase), `README.md` (leerdoelen).
+`WORKLIST.md`, `HANDOFF.md` (incl. restrisico hieronder), `IMPLEMENTATION_PLAN.md`, `README.md`.
 
-## Volgorde van werken (elk een eigen commit, `npm run check` + e2e groen, dan push)
+## Opslag
+Geen `SCHEMA_VERSION`-ophoging nodig: alleen nieuwe sleutels, `migrate` laat v2 ongemoeid.
+**Restrisico**: een nog draaiende oude versie (oud tabblad of oude service worker) gooit bij de
+volgende save de nieuwe statistieken en gezien-voorbeelden weg. Accepteren en noteren.
 
-1. math + unit-tests (nog niets zichtbaar)
-2. missie, voorbeelden, kaart, visuals → speelbaar
-3. e2e bijwerken + screenshots controleren
-4. documentatie
+## Volgorde (elke commit: `npm run check` én de e2e-tests groen, dán pas pushen)
 
-Elke push = live op GitHub Pages; stap 1 is onzichtbaar voor het kind.
+e2e zit niet in `npm run check`/CI, dus handmatig draaien vóór elke push.
+
+1. **Fundament, onbereikbaar voor het kind**: math, lijsten uit punt 2, demos, visuals/texts,
+   `Theme` `eggs` + unit-tests. Alles moet tegelijk mee, anders compileert het niet
+   (`Record<PromptKind,…>` en de switches in `visual()`, `promptText()`, `hintText()`, `solve()`).
+   Geen missie verwijst ernaar en `SKILL_ORDER` blijft gelijk.
+2. **Missie zichtbaar**: `kippenhok`, kaart, `SKILL_ORDER`, CSS + e2e-helpers en -verwachtingen
+   + bijgewerkte unit-tests, **in één commit** (anders breken de e2e-tests).
+3. Documentatie.
+
+Elke push = live op GitHub Pages.
 
 ## Later (niet in deze stap)
+- Tafels van 5 en 10 (binnen 20) als eigen ronde of missie, met voorbeeld.
 - Sprongen van 2 op de getallenlijn (getallenlijn-bediening met stapgrootte).
 - Zelf groepjes maken door eieren in nestjes te slepen (nieuwe `drag`-variant).
-- Verdelen/halveren als omkering.
-- Een eigen gebied ("Het Tafeleiland") met kaartkeuze, als er meer tafels bijkomen.
+- Verdelen/halveren; een eigen gebied ("Het Tafeleiland") als er meer bijkomen.
 
 ## Risico's
-- **Eén voor één tellen** i.p.v. sprongen: daarom tussentotalen als hint en de telrij-opdrachten.
-- **×-teken onbekend**: introduceren in het voorbeeld; abstract pas in ronde 3.
-- **Te veel voorwerpen op iPad mini** (20 eieren): 2 rijen van 5 nestjes, kleinere eieren.
-- **e2e-tests leunen op 3 missies**: bijwerken in dezelfde commit als de missie.
-- `e2e/nonreading.cjs` heeft al een bekende flake bij ordenen (WORKLIST); niet verwarren met
+- **Eén voor één tellen** i.p.v. sprongen: daarom lopende totalen en de telrij.
+- **×-teken onbekend**: eerst `2 + 2 + 2`, × pas in ronde 2/3 na een voorbeeld.
+- **Te veel voorwerpen op iPad mini**: 2 rijen van 5 nestjes; screenshots controleren.
+- **Kaart vol**: rivier/decor aanpassen; screenshots controleren.
+- `e2e/nonreading.cjs` heeft een bekende flake bij ordenen (WORKLIST); niet verwarren met
   nieuwe fouten.
 
 ## Open vragen voor jou
-1. Alleen de tafel van 2, of ook al 5 en 10 (binnen 20) in de leerlijn zelf?
-2. Missie pas open na de rivier (zoals nu), of meteen open omdat het al op school gebeurt
-   (bv. een schakelaar in het oudergedeelte)?
-3. Klopt de notatie op school: `3 × 2` = 3 groepjes van 2? (Sommige methodes lezen het andersom.)
-4. Vierde missie in Het Getallenbos (aanbevolen, weinig werk) of meteen een nieuw gebied?
+1. Alleen de tafel van 2 nu, en 5/10 later (aanbevolen), of 5 en 10 er meteen bij?
+2. Missie pas open na de rivier (zoals nu), of meteen open omdat het al op school gebeurt?
+3. Hoe leest de school het: `3 × 2` = "3 groepjes van 2" of "3 keer 2" (of andersom)? Bepaalt
+   ook wat de stem zegt.
+4. Vierde missie in Het Getallenbos (aanbevolen) of meteen een nieuw gebied?
