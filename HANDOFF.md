@@ -1,4 +1,4 @@
-# Handoff — 2026-11-14 (thuisknop naar portal)
+# Handoff — 2026-11-29 (tafels: Het kippenhok)
 
 Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEMENTATION_PLAN.md`.
 
@@ -36,7 +36,15 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
   padregel (bewust geen `BASE_URL`). `app.ts` roept eerst `save()` aan. Korte indruk-animatie, niet
   bij "Beperk beweging". Tests: `tests/portal.test.ts`, `e2e/portal.cjs` 8/8.
 
+- Tafels: vierde missie `kippenhok` (meteen open, `openFromStart` in `state/world.ts`), vaardigheden
+  `multiply` en `skipCount` in `math/skills.ts`, tafels als ouderinstelling (`settings.tables`,
+  standaard [2]; via `Adaptation.tables` naar `buildTask`). Nestjes in `presentation/visuals.ts`
+  (`nests()`/`nestSvg()`). `SKILL_IDS` en `PROMPTS` worden nu van `SKILLS` afgeleid.
+  Geen schema-ophoging (alleen nieuwe sleutels). Restrisico: een nog open oude versie wist bij
+  opslaan de nieuwe statistieken en gezien-voorbeelden. Plan en review: `PLAN_TAFELS.md`.
+
 ## Nog te observeren met het kind
+- Kippenhok: telt het kind per ei of in sprongen? Begrijpt het × na de plus-som?
 - Huisje (alle spelletjes) vs. tandwiel (terug naar begin) vs. 🏠 in een opdracht: duidelijk?
 - Terugspringen: begrijpelijk na het nieuwe voorbeeld? Vindt het kind ❓ als het vastzit?
 - Getallenlijn tot 20: tikt het op de (smalle) stenen of gebruikt het ⬅️/➡️?

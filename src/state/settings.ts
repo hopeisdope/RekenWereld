@@ -1,4 +1,4 @@
-import type { SkillId } from '../math/skills';
+import { DEFAULT_TABLES, SKILLS, TABLES, type SkillId } from '../math/skills';
 import type { InteractionKind, PromptKind, Task } from '../missions/types';
 import { parseOverrides, type LevelOverride } from './mastery';
 
@@ -26,11 +26,14 @@ export interface Settings {
   voiceURI: string | null;
   /** Voorleestempo. */
   speechRate: 'normal' | 'slow';
+  /** Tafels voor keersommen en telrijen (minstens één), gekozen door een ouder. */
+  tables: readonly number[];
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, seenDemos: [], levelOverrides: {}, voiceURI: null, speechRate: 'normal' };
+export const DEFAULT_SETTINGS: Settings = { sound: true, seenDemos: [], levelOverrides: {}, voiceURI: null, speechRate: 'normal', tables: DEFAULT_TABLES };
 
-const PROMPTS = ['count', 'recognize', 'build', 'compare', 'order', 'missing', 'add', 'subtract', 'split', 'makeTen', 'jump', 'jumpBack'];
+// Afgeleid van SKILLS: anders vergeet de app dat het voorbeeld van een nieuwe soort al gezien is.
+const PROMPTS: readonly string[] = [...Object.keys(SKILLS), 'jump', 'jumpBack'];
 const INTERACTIONS = ['choice', 'numberline', 'sequence', 'drag'];
 
 /**
@@ -60,7 +63,7 @@ function toKey(v: unknown): DemoKey | null {
 
 export function parseSettings(raw: unknown): Settings {
   if (!raw || typeof raw !== 'object') return DEFAULT_SETTINGS;
-  const { sound, seenDemos, levelOverrides, voiceURI, speechRate } = raw as Record<string, unknown>;
+  const { sound, seenDemos, levelOverrides, voiceURI, speechRate, tables } = raw as Record<string, unknown>;
   const keys = Array.isArray(seenDemos) ? seenDemos.map(toKey).filter((k): k is DemoKey => k !== null) : [];
   return {
     sound: typeof sound === 'boolean' ? sound : DEFAULT_SETTINGS.sound,
@@ -68,7 +71,22 @@ export function parseSettings(raw: unknown): Settings {
     levelOverrides: parseOverrides(levelOverrides),
     voiceURI: typeof voiceURI === 'string' && voiceURI.length > 0 && voiceURI.length < 300 ? voiceURI : null,
     speechRate: speechRate === 'slow' ? 'slow' : 'normal',
+    tables: parseTables(tables),
   };
+}
+
+/** Alleen bekende tafels, oplopend, zonder dubbele; leeg of kapot = standaard. */
+function parseTables(raw: unknown): readonly number[] {
+  if (!Array.isArray(raw)) return DEFAULT_TABLES;
+  const known: readonly number[] = TABLES;
+  const out = [...new Set(raw.filter((t): t is number => known.includes(t)))].sort((x, y) => x - y);
+  return out.length ? out : DEFAULT_TABLES;
+}
+
+/** Tafel aan- of uitzetten; de laatste tafel blijft altijd aan. */
+export function setTable(s: Settings, table: number, on: boolean): Settings {
+  const next = on ? [...s.tables, table] : s.tables.filter((t) => t !== table);
+  return next.length ? { ...s, tables: parseTables(next) } : s;
 }
 
 export function markDemoSeen(s: Settings, key: DemoKey): Settings {

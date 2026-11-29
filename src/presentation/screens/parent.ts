@@ -1,4 +1,4 @@
-import { SKILLS } from '../../math/skills';
+import { SKILLS, TABLES } from '../../math/skills';
 import type { LevelOverride } from '../../state/mastery';
 import type { ParentReport, SkillRow } from '../../state/report';
 import type { StorageStatus } from '../../storage/storage';
@@ -16,6 +16,8 @@ export interface ParentActions {
   setOverride(skill: SkillRow['skill'], value: LevelOverride): void;
   toggleSound(): boolean;
   setVoice(voiceURI: string | null, rate: 'normal' | 'slow'): void;
+  /** Tafel aan/uit voor keersommen en telrijen (minstens één blijft aan). */
+  setTable(table: number, on: boolean): void;
   testVoice(): void;
   reset(): void;
   close(): void;
@@ -34,7 +36,14 @@ const SHIFT_TEXT = (shift: number) => (shift < 0 ? 'makkelijker dan de leerlijn'
  * Oudergedeelte: eenvoudig overzicht, niveau per vaardigheid, geluid en een
  * bevestigde reset. Alles staat alleen op dit apparaat.
  */
-export function parentScreen(report: ParentReport, storage: StorageStatus, sound: boolean, voice: VoiceChoice, actions: ParentActions): Screen {
+export function parentScreen(
+  report: ParentReport,
+  storage: StorageStatus,
+  sound: boolean,
+  voice: VoiceChoice,
+  actions: ParentActions,
+  tables: readonly number[] = [2],
+): Screen {
   const close = el('button', { type: 'button', class: 'parent-close', 'aria-label': 'Terug naar het spel' }, '✕ Terug');
   close.addEventListener('click', actions.close);
 
@@ -150,6 +159,15 @@ export function parentScreen(report: ParentReport, storage: StorageStatus, sound
     el('p', { class: 'build-id' }, `Werkt ook zonder internet na het eerste bezoek. Updates worden vanzelf geladen als de app even dicht is; de voortgang blijft staan. Versie: ${document.documentElement.dataset.build ?? 'dev'}`),
   ];
 
+  // Tafels: meerdere tegelijk kiesbaar; de laatste kan niet uit.
+  const tableSeg = el('div', { class: 'segmented tables', role: 'group', 'aria-label': 'Tafels' });
+  for (const t of TABLES) {
+    const on = tables.includes(t);
+    const b = el('button', { type: 'button', 'aria-pressed': String(on), class: on ? 'on' : '', 'data-table': String(t), disabled: on && tables.length === 1 }, `Tafel van ${t}`);
+    b.addEventListener('click', () => actions.setTable(t, !on));
+    tableSeg.append(b);
+  }
+
   return {
     el: el(
       'main',
@@ -172,6 +190,13 @@ export function parentScreen(report: ParentReport, storage: StorageStatus, sound
           el('h2', {}, 'Vaardigheden'),
           el('p', { class: 'hint-small' }, '"Automatisch": na 5 opdrachten op rij foutloos wordt het iets moeilijker; na 2 opdrachten op rij met veel fouten iets makkelijker (met voorwerpen erbij). Eén antwoord verandert nooit het niveau.'),
           el('ul', { class: 'skill-list' }, ...rows),
+        ),
+        el(
+          'section',
+          { class: 'tables-section' },
+          el('h2', {}, 'Tafels (Het kippenhok)'),
+          el('p', { class: 'hint-small' }, 'Uit welke tafels de groepjes, keersommen en telrijen komen. Begin met de tafel van 2; zet 5 en 10 aan als die op school aan bod komen.'),
+          tableSeg,
         ),
         el('section', {}, el('h2', {}, 'Instellingen'), soundBtn),
         el('section', { class: 'voice-section' }, el('h2', {}, 'Voorlezen'), ...voiceSection),

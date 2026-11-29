@@ -19,7 +19,13 @@ export type PromptKind = SkillId | 'jump' | 'jumpBack';
 export type Support = 'concrete' | 'abstract';
 
 /** Thema van de missie: welke voorwerpen er geteld/getoond worden. */
-export type Theme = 'paws' | 'apples' | 'frog';
+export type Theme = 'paws' | 'apples' | 'frog' | 'eggs';
+
+/**
+ * Hoe een keersom eronder staat: 'repeatedAdd' = 2 + 2 + 2 (brug vanuit het
+ * optellen, ronde 1), 'times' = 3 × 2.
+ */
+export type Notation = 'repeatedAdd' | 'times';
 
 export interface Task {
   id: string;
@@ -32,6 +38,8 @@ export interface Task {
   choices?: readonly number[];
   /** Bereik van de getallenlijn (bij 'numberline'). */
   line?: { min: number; max: number };
+  /** Keersom: notatie onder de groepjes (standaard 'times'). */
+  notation?: Notation;
   /** De geplande opdracht waaruit deze is gemaakt (om bij aanpassing opnieuw te maken). */
   spec?: TaskSpec;
 }
@@ -47,6 +55,8 @@ export interface TaskSpec {
   interaction?: InteractionKind;
   support?: Support;
   line?: { min: number; max: number };
+  /** Keersom: notatie onder de groepjes. */
+  notation?: Notation;
 }
 
 export interface Round {
@@ -57,6 +67,8 @@ export interface Round {
 
 export interface Mission {
   id: string;
+  /** Meteen open, zonder eerst de vorige missie (bv. omdat het al op school gebeurt). */
+  openFromStart?: boolean;
   areaId: string;
   title: string;
   /** Korte uitleg voor ouders; niet nodig voor het kind. */

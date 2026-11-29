@@ -1,8 +1,10 @@
 # RekenWereld
 
 Nederlandstalige reken-PWA voor een kind van 6 jaar in groep 3, gemaakt voor iPad en iPad mini.
-Een avonturenwereld (Het Getallenbos) met drie missies van elk drie rondes: tellen, getallen
-herkennen, telrij, vergelijken, ordenen, optellen, aftrekken, splitsen en aanvullen tot 10.
+Een avonturenwereld (Het Getallenbos) met vier missies van elk drie rondes: tellen, getallen
+herkennen, telrij, vergelijken, ordenen, optellen, aftrekken, splitsen, aanvullen tot 10, en in
+Het kippenhok groepjes, tellen met sprongen en de eerste keersommen (tafels van 2, 5 en 10 kiesbaar
+in het oudergedeelte; standaard alleen de tafel van 2).
 Alles is te spelen zonder te kunnen lezen: grote knoppen, slepen of tikken, een getallenlijn
 met springknoppen, voorbeelden die de uil voordoet en een wijzende hand.
 
@@ -42,7 +44,7 @@ npm run check       # lint + typecheck + tests + build, zoals CI
 ### Browsertests (Playwright)
 
 - `e2e/nonreading.cjs` — de hele flow zonder ooit tekst te lezen (openen → spelen → missie
-  kiezen → voorbeeld → oplossen → fout herstellen → afronden → andere missie → alle 9 rondes).
+  kiezen → voorbeeld → oplossen → fout herstellen → afronden → andere missie → alle 12 rondes).
   Antwoorden komen alleen uit de plaatjes, getallen en sommen of uit de wijzende hand.
 - `e2e/touch.cjs` — echt slepen, verkeerd loslaten, dubbel tikken, draaien van de iPad,
   hervatten na 🏠 en na herladen, "Beperk beweging" (liggend), 🏠 tijdens het vieren van de

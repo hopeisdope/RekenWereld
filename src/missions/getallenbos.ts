@@ -75,15 +75,41 @@ export const rivier: Mission = {
   ],
 };
 
+// Ronde 1: tot 6 groepjes, zodat er zes verschillende sommen zijn (2 + 2 + … + 2 blijft leesbaar).
+const repeated = { notation: 'repeatedAdd' as const, tweak: { maxFactor: 6 } };
+
+/**
+ * Groepjes en keersommen (tafels; welke tafels kiest de ouder). Meteen open,
+ * omdat het al op school aan bod komt. Notatie: 3 × 2 = 3 groepjes van 2.
+ */
+export const kippenhok: Mission = {
+  id: 'kippenhok',
+  areaId: 'getallenbos',
+  openFromStart: true,
+  title: 'Het kippenhok',
+  goal: 'Groepjes tellen, tellen met sprongen en de eerste keersommen (tafel van 2, en 5 en 10 als die aan staan).',
+  emoji: '🐔',
+  theme: 'eggs',
+  rounds: [
+    // 1. Groepjes van gelijke grootte: eieren in nestjes, met 2 + 2 + 2 eronder
+    { reward: '🐥', specs: [c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated)] },
+    // 2. Tellen met sprongen (2, 4, 6 …) en het ×-teken bij de nestjes
+    { reward: '🐇', specs: [c('skipCount', 0), c('skipCount', 0), c('multiply', 0), c('skipCount', 1), c('multiply', 1), a('skipCount', 1)] },
+    // 3. Keersommen met alleen getallen (nestjes alleen als hint)
+    { reward: '🐑', specs: [c('multiply', 0), a('multiply', 0), a('multiply', 1), a('skipCount', 1), a('multiply', 1), a('multiply', 1)] },
+  ],
+};
+
 export const getallenbos: Area = {
   id: 'getallenbos',
   name: 'Het Getallenbos',
   emoji: '🌳',
-  missionIds: [voetstappen.id, appelmand.id, rivier.id],
+  missionIds: [voetstappen.id, appelmand.id, rivier.id, kippenhok.id],
 };
 
 export const missions: Readonly<Record<string, Mission>> = {
   [voetstappen.id]: voetstappen,
   [appelmand.id]: appelmand,
   [rivier.id]: rivier,
+  [kippenhok.id]: kippenhok,
 };

@@ -37,6 +37,10 @@ export function solve(ex: Exercise): number {
       return a - b;
     case 'makeTen':
       return 10 - a;
+    case 'multiply':
+      return a * b;
+    case 'skipCount':
+      return a + b * (ex.operands[3] ?? 1);
   }
 }
 

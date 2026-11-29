@@ -4,7 +4,7 @@ import { effectiveShift, recentRate, skillStatus, type LevelOverride, type Skill
 import type { Progress } from './progress';
 
 /** Volgorde in het oudergedeelte: zoals de leerlijn opbouwt. */
-export const SKILL_ORDER: readonly SkillId[] = ['count', 'recognize', 'build', 'missing', 'compare', 'order', 'add', 'subtract', 'split', 'makeTen'];
+export const SKILL_ORDER: readonly SkillId[] = ['count', 'recognize', 'build', 'missing', 'compare', 'order', 'add', 'subtract', 'split', 'makeTen', 'skipCount', 'multiply'];
 
 export interface SkillRow {
   skill: SkillId;

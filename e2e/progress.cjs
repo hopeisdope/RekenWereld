@@ -123,7 +123,7 @@ function mistakesOn(prompt, log) {
       animals: document.querySelectorAll('.collection .animal.found').length,
       stored: JSON.parse(localStorage.getItem('rekenwereld:v1')),
     }));
-    r.step(6, `Reset met bevestiging (annuleren behoudt alles): ${afterReset.statuses}, ${afterReset.animals} dieren`, stillThere && afterReset.statuses === 'available,locked,locked' && afterReset.animals === 0 && Object.keys(afterReset.stored.progress).length === 0 && Object.keys(afterReset.stored.skills).length === 0);
+    r.step(6, `Reset met bevestiging (annuleren behoudt alles): ${afterReset.statuses}, ${afterReset.animals} dieren`, stillThere && afterReset.statuses === 'available,locked,locked,available' && afterReset.animals === 0 && Object.keys(afterReset.stored.progress).length === 0 && Object.keys(afterReset.stored.skills).length === 0);
     r.step(7, `Geen JS-fouten (${A.errors.length}), geen externe verzoeken (${A.foreign.length})`, A.errors.length === 0 && A.foreign.length === 0);
   } catch (e) {
     r.step('!', `Afgebroken: ${e.message.split('\n')[0]}`, false);
@@ -168,7 +168,7 @@ function mistakesOn(prompt, log) {
     await tap(page, '.topbar .icon-button');
     await openParents(page);
     const notice = await page.locator('.warning').allTextContents();
-    r.step(9, `Kapotte data: app start schoon (${fresh}), ouder ziet een melding`, fresh === 'available,locked,locked' && notice.some((t) => t.includes('beschadigd')) && C.errors.length === 0);
+    r.step(9, `Kapotte data: app start schoon (${fresh}), ouder ziet een melding`, fresh === 'available,locked,locked,available' && notice.some((t) => t.includes('beschadigd')) && C.errors.length === 0);
 
     // Oude opslag (schema 1, fase 1–4) wordt overgenomen.
     await page.evaluate(() => {

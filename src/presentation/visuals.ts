@@ -30,7 +30,42 @@ export const THEME_EMOJI: Record<Task['theme'], [string, string]> = {
   paws: [PAW, PAW],
   apples: ['🍎', '🍏'],
   frog: ['🪨', '🪨'],
+  eggs: ['🥚', '🥚'],
 };
+
+/** Leeg nestje (SVG); de eieren liggen erin als losse plaatjes (één ei per plaatje). */
+export function nestSvg(): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 40');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('class', 'nest-svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML =
+    '<path d="M4 8 Q50 22 96 8 L90 30 Q50 44 10 30 Z" fill="#b07a45" stroke="#7a4f26" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M14 16 Q50 28 86 16 M18 24 Q50 34 82 24" fill="none" stroke="#8a5a30" stroke-width="2.5"/>';
+  return svg;
+}
+
+/** `n` eieren in rijen van hooguit 5, zodat 10 nog in een nestje past. */
+function eggs(emoji: string, n: number): HTMLElement {
+  const wrap = el('span', { class: `nest-eggs size-${n > 5 ? 'big' : n > 2 ? 'mid' : 'small'}`, 'aria-hidden': 'true' });
+  for (let i = 0; i < n; i++) wrap.append(el('span', { class: 'egg' }, thing(emoji)));
+  return wrap;
+}
+
+/**
+ * `groups` nestjes met elk `size` eieren. Hint: onder elk nestje het lopende
+ * totaal (2, 4, 6 …), zodat het kind de sprongen ziet in plaats van één voor één te tellen.
+ */
+export function nests(emoji: string, groups: number, size: number, totals: boolean): HTMLElement {
+  const row = el('div', { class: `nests${groups > 5 ? ' two-rows' : ''}`, 'aria-label': `${groups} groepjes van ${size}` });
+  for (let i = 0; i < groups; i++) {
+    row.append(
+      el('span', { class: 'nest' }, eggs(emoji, size), nestSvg(), totals ? el('span', { class: 'nest-total' }, String((i + 1) * size)) : null),
+    );
+  }
+  return row;
+}
 
 /**
  * n keer hetzelfde plaatje, in rijen van 10 met groepjes van 5 (zoals een
@@ -108,6 +143,35 @@ export function visual(task: Task, hint: boolean): HTMLElement {
         );
       }
       return row;
+    }
+    case 'skipCount': {
+      const [start, gap, length, step] = task.exercise.operands;
+      const row = el('div', { class: 'number-path skip', 'data-step': String(step) });
+      for (let i = 0; i < length; i++) {
+        if (i > 0) row.append(el('span', { class: hint ? 'plus-one plus-step show' : 'plus-one plus-step' }, hint ? `+${step}` : ''));
+        row.append(
+          el(
+            'span',
+            { class: i === gap ? 'path-tile gap' : 'path-tile' },
+            el('span', { class: 'tile-number' }, i === gap ? '?' : String(start + i * step)),
+            // Concreet: onder elke tegel een nestje met één sprong aan eieren.
+            concrete ? el('span', { class: 'tile-nest' }, eggs(one, step), nestSvg()) : null,
+          ),
+        );
+      }
+      return row;
+    }
+    case 'multiply': {
+      const repeated = task.notation === 'repeatedAdd';
+      const plus = Array.from({ length: a }, () => b).join(' + ');
+      return el(
+        'div',
+        { class: 'groups-scene' },
+        concrete ? nests(one, a, b, hint) : null,
+        // Brug vanuit het optellen: bij × met nestjes staat de plus-som er klein boven.
+        concrete && !repeated ? el('div', { class: 'equation-bridge', 'aria-hidden': 'true' }, plus) : null,
+        el('div', { class: repeated ? 'equation repeated' : 'equation' }, repeated ? `${plus} = ?` : `${a} × ${b} = ?`),
+      );
     }
     case 'add':
       return el(

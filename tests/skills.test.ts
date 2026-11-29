@@ -65,6 +65,21 @@ describe('rekenengine: elke vaardigheid op elk niveau', () => {
               expect(a).toBeLessThanOrEqual(lv.max);
               expect(a + ex.answer).toBe(10);
               break;
+            case 'multiply':
+              expect(lv.tables ?? [2]).toContain(b);
+              expect(a).toBeGreaterThanOrEqual(1);
+              expect(a).toBeLessThanOrEqual(lv.maxFactor!);
+              break;
+            case 'skipCount': {
+              const [start, gap, len, step] = ex.operands;
+              expect(len).toBe(lv.size);
+              expect(gap).toBeGreaterThanOrEqual(0);
+              expect(gap).toBeLessThan(len);
+              expect(start % step).toBe(0);
+              expect(start).toBeGreaterThanOrEqual(step); // nooit bij 0 beginnen
+              expect(start + (len - 1) * step).toBeLessThanOrEqual(lv.maxFactor! * step);
+              break;
+            }
           }
 
           const choices = choicesFor(ex, lv, rng);

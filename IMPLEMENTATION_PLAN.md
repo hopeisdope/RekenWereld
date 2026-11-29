@@ -262,6 +262,10 @@ Nog niet geverifieerd: echte deploy op Pages, gedrag op een fysieke iPad.
      (Makkelijker / Automatisch / Moeilijker), geluid, opslag/privacy, reset in twee stappen.
    - Opslag schema 2 met migratie vanaf schema 1, reservekopie van de vorige goede stand,
      kapotte data apart bewaard, status "opslaan lukt niet" zichtbaar voor ouders.
+8b. **Tafels (Het kippenhok)** — zie `PLAN_TAFELS.md`: vierde missie, meteen open. Vaardigheden
+   `multiply` (groepjes/keersom, notatie 3 × 2 = 3 groepjes van 2) en `skipCount` (telrij met
+   sprongen), elk twee niveaus. Ronde 1 met 2 + 2 + 2, daarna × met de plus-som als brug,
+   ronde 3 alleen getallen. Tafels kiest de ouder (2/5/10, standaard 2) in het oudergedeelte.
 9. **Later – wereld uitbreiden**: canvas-wereldkaart met gebieden, ontgrendelen, animaties, audio.
 7. **Fase 4 – afronding MVP**: ouder-menu, persist-verzoek, testen op iPad en iPad mini, offline-test.
 8. **Later**: splitsen, patronen, vormen, meten, dagelijks leven; export/import van voortgang.

@@ -23,6 +23,9 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Open vragen
 
+- Kippenhok: telt het kind de eieren één voor één, of gebruikt het de sprongen (2, 4, 6)?
+  Tafels van 5/10 geven uitkomsten tot 50/100: past dat bij de klas?
+
 - Kloppen de drempels in `ADAPTIVE_RULES` (5 op rij → moeilijker, 2 op rij moeilijk → makkelijker) bij echt gebruik?
 
 - Getal zoeken is 'hetzelfde getal vinden'; hoor-naar-symbool alleen met spraak. Voldoende?
@@ -34,6 +37,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Klaar
 
+- [x] Tafels: missie Het kippenhok (groepjes, sprongen, keersommen), tafels 2/5/10 kiesbaar voor
+  ouders, meteen open; e2e bijgewerkt (4 missies, 12 rondes) (2026-11-29)
 - [x] Kaart: 🏠 (terug naar begin) vervangen door SVG-tandwiel; portal-huisje ook rechtsboven op het
   beginscherm (geluidsknopje schuift ernaast); `e2e/portal.cjs` 8/8 (2026-11-14)
 - [x] Thuisknop naar de spelletjesportal (root van de origin) op de wereldkaart: SVG-huisje,

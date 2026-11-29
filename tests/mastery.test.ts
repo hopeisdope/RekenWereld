@@ -162,7 +162,7 @@ describe('ouderrapport', () => {
     expect(r.rows.find((x) => x.skill === 'subtract')).toMatchObject({ status: 'notStarted', override: 'easier', shift: -1 });
     expect(r.rows.find((x) => x.skill === 'add')!.shift).toBeLessThan(0);
     expect(r.animalsFound).toBe(2);
-    expect(r.animalsTotal).toBe(9);
-    expect(r.rows).toHaveLength(10);
+    expect(r.animalsTotal).toBe(12);
+    expect(r.rows).toHaveLength(12);
   });
 });

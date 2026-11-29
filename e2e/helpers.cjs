@@ -32,6 +32,15 @@ async function visualAnswer(page) {
     const eq = v.querySelector('.equation')?.textContent.replace(/\s/g, '');
     if (v.querySelector('.count-scene')) return [v.querySelectorAll('.count-scene .item').length];
     if (v.querySelector('.sign')) return [num(v.querySelector('.sign'))];
+    if (v.querySelector('.groups-scene .nests')) return [v.querySelectorAll('.nests .egg').length];
+    if (v.querySelector('.number-path.skip')) {
+      // Telrij met sprongen: de stap volgt uit twee zichtbare tegels.
+      const tiles = [...v.querySelectorAll('.path-tile')].map((t) => (t.classList.contains('gap') ? null : num(t.querySelector('.tile-number'))));
+      const known = tiles.map((n, i) => [i, n]).filter(([, n]) => n !== null);
+      const [[i1, n1], [i2, n2]] = known;
+      const step = (n2 - n1) / (i2 - i1);
+      return [n1 + (tiles.indexOf(null) - i1) * step];
+    }
     if (v.querySelector('.number-path')) {
       const tiles = [...v.querySelectorAll('.path-tile')];
       const gap = tiles.findIndex((t) => t.classList.contains('gap'));
@@ -51,6 +60,10 @@ async function visualAnswer(page) {
     if (eq) {
       let m = eq.match(/^(\d+)\+\?=(\d+)$/);
       if (m) return [Number(m[2]) - Number(m[1])];
+      m = eq.match(/^(\d+)×(\d+)=\?$/);
+      if (m) return [Number(m[1]) * Number(m[2])];
+      m = eq.match(/^(\d+)(\+\1)+=\?$/);
+      if (m) return [eq.split('+').length * Number(m[1])];
       m = eq.match(/^(\d+)([+−])(\d+)=\?$/);
       if (m) return [m[2] === '+' ? Number(m[1]) + Number(m[3]) : Number(m[1]) - Number(m[3])];
     }

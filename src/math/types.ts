@@ -9,7 +9,9 @@ export type Operation =
   | 'add'
   | 'subtract'
   | 'split' // splits totaal in deel + ?
-  | 'makeTen'; // vul n aan tot 10
+  | 'makeTen' // vul n aan tot 10
+  | 'multiply' // groepjes: a groepjes van b
+  | 'skipCount'; // telrij met sprongen: welk getal ontbreekt
 
 export interface Exercise {
   id: string;
@@ -22,6 +24,8 @@ export interface Exercise {
    * add/subtract:          [a, b]           a + b of a − b
    * split:                 [totaal, deel]
    * makeTen:               [n]
+   * multiply:              [groepen, grootte]   a × b = a groepjes van b
+   * skipCount:             [start, gatIndex, lengte, stap]  rij start, start+stap, ...
    */
   operands: readonly number[];
   /** Het (laatste) goede antwoord. */

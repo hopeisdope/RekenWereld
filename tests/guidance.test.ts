@@ -9,7 +9,7 @@ import { demoNeeded, shouldPointAtAnswer } from '../src/state/guidance';
 import { DEFAULT_SETTINGS, demoKey, markDemoSeen, parseSettings, type DemoKey } from '../src/state/settings';
 import { currentTask, reduce, startSession } from '../src/state/session';
 
-const KINDS: PromptKind[] = ['count', 'recognize', 'build', 'compare', 'order', 'missing', 'add', 'subtract', 'split', 'makeTen', 'jump', 'jumpBack'];
+const KINDS: PromptKind[] = ['count', 'recognize', 'build', 'compare', 'order', 'missing', 'add', 'subtract', 'split', 'makeTen', 'multiply', 'skipCount', 'jump', 'jumpBack'];
 
 describe('voorbeelden (voordoen en zelf proberen)', () => {
   it('elke soort opdracht in de missies heeft een geldig voorbeeld', () => {
@@ -71,8 +71,8 @@ describe('instellingen', () => {
 
   it('leest kapotte of oude opslag veilig in', () => {
     expect(parseSettings(undefined)).toEqual(DEFAULT_SETTINGS);
-    expect(parseSettings({ sound: 'ja', seenDemos: ['add/choice', 'onzin', 3, 'add/vliegen'] })).toEqual({ sound: true, seenDemos: ['add/choice'], levelOverrides: {}, voiceURI: null, speechRate: 'normal' });
-    expect(parseSettings({ sound: false, seenDemos: 'add' })).toEqual({ sound: false, seenDemos: [], levelOverrides: {}, voiceURI: null, speechRate: 'normal' });
+    expect(parseSettings({ sound: 'ja', seenDemos: ['add/choice', 'onzin', 3, 'add/vliegen'] })).toEqual({ sound: true, seenDemos: ['add/choice'], levelOverrides: {}, voiceURI: null, speechRate: 'normal', tables: [2] });
+    expect(parseSettings({ sound: false, seenDemos: 'add' })).toEqual({ sound: false, seenDemos: [], levelOverrides: {}, voiceURI: null, speechRate: 'normal', tables: [2] });
   });
 
   it('markDemoSeen voegt niet dubbel toe', () => {

@@ -6,7 +6,7 @@ import { ADAPTIVE_RULES, effectiveShift, outcomeOf, parseSkillStats, recordSkill
 import { nextRound, parseProgress, recordResult, type Progress } from '../state/progress';
 import { parentReport } from '../state/report';
 import { parseResume, type ResumePoint } from '../state/resume';
-import { DEFAULT_SETTINGS, markDemoSeen, parseSettings, setLevelOverride, type DemoKey, type Settings } from '../state/settings';
+import { DEFAULT_SETTINGS, markDemoSeen, parseSettings, setLevelOverride, setTable, type DemoKey, type Settings } from '../state/settings';
 import { newlyUnlocked, toWorld } from '../state/world';
 import { SCHEMA_VERSION, type Storage } from '../storage/storage';
 import { mapScreen } from './screens/map';
@@ -61,6 +61,7 @@ export function startApp(
         levelOverrides: { ...settings.levelOverrides },
         voiceURI: settings.voiceURI,
         speechRate: settings.speechRate,
+        tables: [...settings.tables],
       },
       resume: resume ?? undefined,
       skills: { ...stats },
@@ -80,6 +81,7 @@ export function startApp(
     shift: (k) => effectiveShift(stats[k], settings.levelOverrides[k]),
     needsPractice: (k) => skillStatus(stats[k]) === 'needsPractice',
     maxTasks: ADAPTIVE_RULES.maxTasksPerRound,
+    tables: settings.tables,
   });
 
   /** Naar de spelletjesportal: eerst alles bewaren, dan pas de pagina verlaten. */
@@ -107,19 +109,24 @@ export function startApp(
           applySound();
           save();
         },
+        setTable: (table, on) => {
+          settings = setTable(settings, table, on);
+          save();
+          goParents();
+        },
         testVoice: () => speak('Hoi! Ik ben Uil Ollie. Hoeveel appels zijn het samen? Goed zo!'),
         reset: () => {
           // Alles wissen behalve de geluidsinstelling.
           progress = {};
           stats = {};
           resume = null;
-          settings = { ...DEFAULT_SETTINGS, sound: settings.sound, voiceURI: settings.voiceURI, speechRate: settings.speechRate };
+          settings = { ...DEFAULT_SETTINGS, sound: settings.sound, voiceURI: settings.voiceURI, speechRate: settings.speechRate, tables: settings.tables };
           storage.clear();
           save();
           goStart();
         },
         close: goStart,
-      }),
+      }, settings.tables),
     );
   };
 

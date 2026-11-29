@@ -24,13 +24,15 @@ export const GETALLENBOS_MAP: AreaMap = {
     voetstappen: { x: 24, y: 76, icon: 'paw' }, // eigen pootafdruk (🐾 toont er twee)
     appelmand: { x: 72, y: 56, icon: '🧺' },
     rivier: { x: 32, y: 28, icon: '🐸' },
+    kippenhok: { x: 76, y: 28, icon: '🐔' },
   },
-  trail: 'M 10 96 C 14 88, 18 82, 24 76 C 36 66, 56 72, 72 56 C 84 44, 58 36, 32 28',
-  river: 'M -5 14 C 20 4, 40 24, 60 12 S 90 6, 105 16 L 105 26 C 88 18, 72 26, 58 22 S 22 18, -5 26 Z',
+  trail: 'M 10 96 C 14 88, 18 82, 24 76 C 36 66, 56 72, 72 56 C 84 44, 58 36, 32 28 C 44 20, 62 38, 76 28',
+  // Hoog op de kaart, zodat de kikker en het kippenhok er net onder passen.
+  river: 'M -5 6 C 20 -4, 40 16, 60 4 S 90 -2, 105 8 L 105 16 C 88 10, 72 18, 58 14 S 22 10, -5 18 Z',
   decor: [
     ['🌲', 8, 52, 9],
     ['🌳', 86, 80, 10],
-    ['🌲', 92, 34, 8],
+    ['🌲', 94, 46, 7],
     ['🍄', 48, 88, 5],
     ['🌼', 56, 48, 4],
     ['🌳', 86, 62, 8],

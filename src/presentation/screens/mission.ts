@@ -261,7 +261,7 @@ export function missionScreen(mission: Mission, round: number, rng: () => number
     if (mode === 'demo-watch') return; // demoTap gaat verder
     // Voortgang per vaardigheid; bij een niveauwijziging de komende opdrachten aanpassen.
     const change = cb.onTaskDone?.(currentTask(session), session.mistakes);
-    if (change) session = replaceUpcoming(session, rebuildUpcoming(session.tasks, session.index + 1, change.skill, mission, rng, change.shift));
+    if (change) session = replaceUpcoming(session, rebuildUpcoming(session.tasks, session.index + 1, change.skill, mission, rng, change.shift, adapt?.tables));
     if (session.index === session.tasks.length - 1) {
       roundDone = true;
       cb.onProgress(null);

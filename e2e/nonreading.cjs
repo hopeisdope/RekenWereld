@@ -31,7 +31,7 @@ const { sleep, tap } = h;
     await tap(page, '.mission-tile[data-mission="rivier"]');
     await sleep(300);
     const stayed = await page.evaluate(() => !!document.querySelector('.map') && document.querySelector('[data-mission="rivier"]').classList.contains('nope'));
-    r.step('2b', `Statussen: ${statuses}; tik op dichte missie: slotje schudt, geen missie gestart`, statuses === 'available,locked,locked' && stayed);
+    r.step('2b', `Statussen: ${statuses}; tik op dichte missie: slotje schudt, geen missie gestart`, statuses === 'available,locked,locked,available' && stayed);
 
     // 3. Missie herkennen en starten
     await tap(page, '.mission-tile.suggested');
@@ -77,7 +77,7 @@ const { sleep, tap } = h;
       found: document.querySelectorAll('.collection .animal.found').length,
     }));
     await page.screenshot({ path: `${h.SP}/nr-9-map.png` });
-    r.step(9, `Terug op de kaart; volgende missie aangewezen (${sug2}); ontgrendel-animatie; ${world1.statuses}; ${world1.found} dier`, sug2 === 'appelmand' && world1.unlocking && world1.statuses === 'inProgress,available,locked' && world1.found === 1);
+    r.step(9, `Terug op de kaart; volgende missie aangewezen (${sug2}); ontgrendel-animatie; ${world1.statuses}; ${world1.found} dier`, sug2 === 'appelmand' && world1.unlocking && world1.statuses === 'inProgress,available,locked,available' && world1.found === 1);
 
     await tap(page, '.mission-tile.suggested');
     const r2 = await h.playMission(page, 'nr-appelmand');
@@ -110,8 +110,19 @@ const { sleep, tap } = h;
         res.kinds.forEach((k) => allKinds.add(k));
       }
     }
-    const expected = ['add', 'build', 'compare', 'count', 'jump', 'jumpBack', 'makeTen', 'missing', 'order', 'recognize', 'split', 'subtract'];
-    r.step(10, `Alle 9 rondes uitgespeeld; soorten: ${[...allKinds].sort().join(', ')}`, expected.every((k) => allKinds.has(k)));
+    // Het kippenhok (meteen open): groepjes, telrij met sprongen, keersommen.
+    const henDemos = [];
+    for (let round = 1; round <= 3; round++) {
+      await tap(page, '.result .play-button.next');
+      await page.waitForSelector('.mission-tile');
+      await tap(page, '.mission-tile[data-mission="kippenhok"]');
+      const res = await h.playMission(page, `nr-kippenhok-r${round}`);
+      res.kinds.forEach((k) => allKinds.add(k));
+      henDemos.push(...res.demos);
+    }
+    r.step('10a', `Kippenhok: voorbeelden groepjes en telrij (${henDemos.length}), drie rondes uitgespeeld`, henDemos.length === 2 && henDemos.every(Boolean));
+    const expected = ['add', 'build', 'compare', 'count', 'jump', 'jumpBack', 'makeTen', 'missing', 'multiply', 'order', 'recognize', 'skipCount', 'split', 'subtract'];
+    r.step(10, `Alle 12 rondes uitgespeeld; soorten: ${[...allKinds].sort().join(', ')}`, expected.every((k) => allKinds.has(k)));
     await tap(page, '.result .play-button.next');
     await page.waitForSelector('.mission-tile');
     const allStars = await page.evaluate(() => document.querySelectorAll('.mission-tile .star.on').length);
@@ -120,7 +131,7 @@ const { sleep, tap } = h;
       found: document.querySelectorAll('.collection .animal.found').length,
     }));
     await page.screenshot({ path: `${h.SP}/nr-11-map-complete.png` });
-    r.step(11, `Alles voltooid: ${allStars}/9 sterren, ${world2.found}/9 dieren, ${world2.statuses}`, allStars === 9 && world2.found === 9 && world2.statuses === 'completed,completed,completed');
+    r.step(11, `Alles voltooid: ${allStars}/12 sterren, ${world2.found}/12 dieren, ${world2.statuses}`, allStars === 12 && world2.found === 12 && world2.statuses === 'completed,completed,completed,completed');
 
     // Bekende interactie: geen uitleg meer, wel via de hulpknop
     await tap(page, '.mission-tile[data-mission="appelmand"]');

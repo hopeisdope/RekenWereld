@@ -119,6 +119,30 @@ export function makeMissing(rng: Rng, min: number, max: number, length: number):
   return exercise('missing', [start, gap, length], start + gap);
 }
 
+/**
+ * Keersom uit één van de gekozen tafels: `factor × tafel` (factor groepjes van
+ * `tafel`), met 1 <= factor <= maxFactor.
+ */
+export function makeMultiplication(rng: Rng, tables: readonly number[], maxFactor: number): Exercise {
+  if (tables.length === 0) throw new RangeError('geen tafel gekozen');
+  const table = tables[randInt(rng, 0, tables.length - 1)];
+  const factor = randInt(rng, 1, maxFactor);
+  return exercise('multiply', [factor, table], factor * table);
+}
+
+/**
+ * Telrij met sprongen uit één van de gekozen tafels, bv. 2, 4, ?, 8. De rij begint
+ * bij een veelvoud van de stap (nooit bij 0) en eindigt uiterlijk bij maxFactor × stap.
+ */
+export function makeSkipCount(rng: Rng, tables: readonly number[], length: number, maxFactor: number): Exercise {
+  if (tables.length === 0) throw new RangeError('geen tafel gekozen');
+  if (maxFactor < length) throw new RangeError('rij te lang voor dit bereik');
+  const step = tables[randInt(rng, 0, tables.length - 1)];
+  const start = step * randInt(rng, 1, maxFactor - length + 1);
+  const gap = randInt(rng, 0, length - 1);
+  return exercise('skipCount', [start, gap, length, step], start + gap * step);
+}
+
 /** Splits `total` in een gegeven deel en een te vinden deel. Beide delen >= minPart. */
 export function makeSplit(rng: Rng, minTotal: number, maxTotal: number, minPart = 1): Exercise {
   const total = randInt(rng, Math.max(minTotal, 2 * minPart), maxTotal);

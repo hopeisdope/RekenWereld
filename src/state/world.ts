@@ -14,14 +14,20 @@ export type MissionStatus = 'locked' | 'available' | 'inProgress' | 'completed';
 export interface WorldMission {
   id: string;
   rounds: number;
+  /** Meteen open, ook als de vorige missie nog niet gespeeld is. */
+  openFromStart?: boolean;
 }
 
 const done = (p: Progress, id: string) => p[id]?.roundsDone ?? 0;
 
-/** Een missie gaat open als de vorige missie op de kaart minstens één ronde klaar heeft. */
+/**
+ * Een missie gaat open als de vorige missie op de kaart minstens één ronde klaar heeft,
+ * of als hij `openFromStart` is.
+ */
 export function isUnlocked(order: readonly WorldMission[], p: Progress, id: string): boolean {
   const i = order.findIndex((m) => m.id === id);
   if (i <= 0) return i === 0;
+  if (order[i].openFromStart) return true;
   return done(p, order[i - 1].id) >= 1 || done(p, id) > 0;
 }
 
@@ -56,4 +62,4 @@ export function collection(missions: readonly Mission[], p: Progress): { mission
   return missions.flatMap((m) => m.rounds.map((r, i) => ({ missionId: m.id, reward: r.reward, found: done(p, m.id) > i })));
 }
 
-export const toWorld = (missions: readonly Mission[]): WorldMission[] => missions.map((m) => ({ id: m.id, rounds: m.rounds.length }));
+export const toWorld = (missions: readonly Mission[]): WorldMission[] => missions.map((m) => ({ id: m.id, rounds: m.rounds.length, ...(m.openFromStart ? { openFromStart: true } : {}) }));

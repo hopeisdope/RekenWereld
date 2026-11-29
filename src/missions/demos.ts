@@ -1,3 +1,4 @@
+import { solve } from '../math/check';
 import { choicesFor, levelOf } from '../math/skills';
 import type { Exercise, Operation, Rng } from '../math/types';
 import type { DemoKey } from '../state/settings';
@@ -23,6 +24,10 @@ const EXAMPLES: Record<PromptKind, { op: Operation; operands: number[] }[]> = {
   makeTen: [{ op: 'makeTen', operands: [8] }, { op: 'makeTen', operands: [7] }, { op: 'makeTen', operands: [9] }],
   jump: [{ op: 'add', operands: [2, 2] }, { op: 'add', operands: [3, 3] }, { op: 'add', operands: [1, 2] }],
   jumpBack: [{ op: 'subtract', operands: [5, 2] }, { op: 'subtract', operands: [6, 2] }, { op: 'subtract', operands: [7, 2] }],
+  // Eerst 3 × 2: bij 2 × 2 zijn het aantal groepjes en de grootte niet te onderscheiden.
+  multiply: [{ op: 'multiply', operands: [3, 2] }, { op: 'multiply', operands: [4, 2] }, { op: 'multiply', operands: [2, 2] }],
+  // [start, gat, lengte, stap]: 2, 4, ?, 8 / 4, 6, ?, 10 / 6, 8, ?, 12
+  skipCount: [{ op: 'skipCount', operands: [2, 2, 4, 2] }, { op: 'skipCount', operands: [4, 2, 4, 2] }, { op: 'skipCount', operands: [6, 2, 4, 2] }],
 };
 
 const SKILL_FOR: Record<PromptKind, Parameters<typeof levelOf>[0]> = {
@@ -38,26 +43,12 @@ const SKILL_FOR: Record<PromptKind, Parameters<typeof levelOf>[0]> = {
   makeTen: 'makeTen',
   jump: 'add',
   jumpBack: 'subtract',
+  multiply: 'multiply',
+  skipCount: 'skipCount',
 };
 
-function answerOf(op: Operation, o: number[]): number {
-  switch (op) {
-    case 'compare':
-    case 'order':
-      return Math.max(...o);
-    case 'missing':
-      return o[0] + o[1];
-    case 'add':
-      return o[0] + o[1];
-    case 'subtract':
-    case 'split':
-      return o[0] - o[1];
-    case 'makeTen':
-      return 10 - o[0];
-    default:
-      return o[0];
-  }
-}
+/** Antwoord van een voorbeeld: dezelfde berekening als bij het nakijken. */
+const answerOf = (op: Operation, operands: number[]): number => solve({ id: '', operation: op, operands, answer: 0 });
 
 /**
  * Voorbeeldopdracht voor een soort + bediening; telt niet mee voor de voortgang.
@@ -75,7 +66,7 @@ export function demoTask(key: DemoKey, rng: Rng, theme: Theme = 'paws', avoid: r
     answer: answerOf(op, operands),
     ...(op === 'order' ? { steps: [...operands].sort((x, y) => x - y) } : {}),
   };
-  const base = { id, prompt: kind, exercise, support: 'concrete' as const, theme };
+  const base = { id, prompt: kind, exercise, support: 'concrete' as const, theme, ...(op === 'multiply' ? { notation: 'repeatedAdd' as const } : {}) };
   if (interaction === 'numberline') return { ...base, interaction, line: { min: 0, max: 10 } };
   if (interaction === 'sequence' || interaction === 'drag') return { ...base, interaction };
   return { ...base, interaction: 'choice', choices: choicesFor(exercise, levelOf(SKILL_FOR[kind], 0), rng) };

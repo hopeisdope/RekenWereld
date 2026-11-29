@@ -17,6 +17,7 @@ const THING: Record<Task['theme'], [string, string]> = {
   paws: ['voetstap', 'voetstappen'],
   apples: ['appel', 'appels'],
   frog: ['steen', 'stenen'],
+  eggs: ['ei', 'eieren'],
 };
 
 /** De opdracht in woorden; alleen ondersteuning (klein getoond en optioneel voorgelezen). */
@@ -44,6 +45,10 @@ export function promptText(task: Task): string {
       return `${numberWord(a)} is ${numberWord(b)} en ...?`;
     case 'makeTen':
       return `Hoeveel erbij om tien te maken?`;
+    case 'multiply':
+      return `${numberWord(a)} ${a === 1 ? 'groepje' : 'groepjes'} van ${numberWord(b)}. Hoeveel ${many} zijn het samen?`;
+    case 'skipCount':
+      return `Tel met sprongen van ${numberWord(task.exercise.operands[3])}. Welk getal mist?`;
     case 'jump':
     case 'jumpBack':
       return task.exercise.operation === 'add'
@@ -73,6 +78,10 @@ export function hintText(task: Task): string {
       return 'Tel de appels die nog verstopt zijn.';
     case 'makeTen':
       return 'Tel de lege plekjes.';
+    case 'multiply':
+      return 'Tel per groepje verder: de getallen onder de nestjes helpen je.';
+    case 'skipCount':
+      return `Steeds ${numberWord(task.exercise.operands[3])} verder.`;
     case 'jump':
     case 'jumpBack':
       return 'Volg de gele stenen en tel de sprongen.';

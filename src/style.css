@@ -999,3 +999,25 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .start .small-corner:not(.left) { right: calc(var(--tap) + 12px); }
 .gear-button { padding: 12px; display: inline-flex; align-items: center; justify-content: center; }
 .gear-button .gear-svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Het kippenhok: nestjes en telrij met sprongen ---------- */
+
+.node[data-mission='kippenhok'] .node-icon { background: #fff1c9; }
+.groups-scene { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.nests { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; max-width: min(92vw, 720px); }
+.nests.two-rows { max-width: min(92vw, 640px); }
+.nest { position: relative; display: inline-flex; flex-direction: column; align-items: center; min-width: clamp(78px, 12vmin, 112px); }
+.nest-eggs { display: grid; grid-template-columns: repeat(5, auto); justify-content: center; gap: 0 2px; min-height: 30px; align-items: end; line-height: 1; margin-bottom: -10px; position: relative; z-index: 1; }
+.nest-eggs.size-small { grid-template-columns: repeat(2, auto); font-size: clamp(28px, 4.5vmin, 40px); }
+.nest-eggs.size-mid, .nest-eggs.size-big { font-size: clamp(14px, 2.3vmin, 20px); }
+.nest-eggs .egg { display: inline-block; }
+.nest-svg { width: 100%; height: clamp(26px, 4vmin, 36px); display: block; }
+.nest-total { margin-top: 2px; min-width: 40px; padding: 0 8px; border-radius: 12px; background: var(--good); color: #fff; font-size: clamp(20px, 3vmin, 28px); font-weight: 900; text-align: center; }
+.equation-bridge { font-size: clamp(20px, 3vmin, 28px); font-weight: 700; opacity: 0.7; }
+.equation.repeated { font-size: clamp(28px, 4.6vmin, 44px); }
+.number-path.skip .path-tile { height: auto; min-height: clamp(80px, 12vmin, 108px); padding: 6px 4px; }
+.tile-nest { display: flex; flex-direction: column; align-items: center; min-width: clamp(56px, 9vmin, 80px); }
+.tile-nest .nest-eggs.size-small { font-size: clamp(18px, 3vmin, 24px); }
+.tile-nest .nest-eggs.size-mid, .tile-nest .nest-eggs.size-big { font-size: clamp(9px, 1.5vmin, 13px); }
+.tile-nest .nest-svg { height: 16px; }
+.plus-step.show { width: 44px; }

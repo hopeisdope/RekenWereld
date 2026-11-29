@@ -1,7 +1,10 @@
 # Plan: vermenigvuldigen (tafel van 2) in RekenWereld
 
-Status: **voorstel v2, nog niet gebouwd** (bijgewerkt na review). Eerst akkoord op de open
-vragen onderaan.
+Status: **gebouwd** (2026-11-29). Antwoorden op de open vragen: tafels 2, 5 en 10 kiesbaar in het
+oudergedeelte (standaard 2); missie meteen open; notatie "groepjes"; vierde missie in het bos.
+Afwijkingen van het plan: de tafels komen uit de ouderinstelling (niet uit een derde niveau), dus
+uitkomsten kunnen boven 20 gaan als 5 of 10 aan staat; ronde 1 heeft tot 6 groepjes (zes
+verschillende sommen); bij × met nestjes staat de plus-som er klein boven als brug.
 
 ## Doel
 

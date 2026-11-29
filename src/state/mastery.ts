@@ -1,4 +1,4 @@
-import type { SkillId } from '../math/skills';
+import { SKILLS, type SkillId } from '../math/skills';
 
 /**
  * Voortgang en eenvoudige adaptiviteit per vaardigheid.
@@ -137,7 +137,8 @@ export function effectiveShift(stat: SkillStat | undefined, override: LevelOverr
 }
 
 const OUTCOMES: readonly Outcome[] = ['clean', 'struggled', 'hard'];
-const SKILL_IDS: readonly SkillId[] = ['recognize', 'count', 'build', 'compare', 'order', 'missing', 'add', 'subtract', 'split', 'makeTen'];
+// Afgeleid van SKILLS: een nieuwe vaardigheid wordt zo vanzelf bewaard en ingelezen.
+const SKILL_IDS = Object.keys(SKILLS) as SkillId[];
 
 /** Leest opgeslagen statistieken defensief in; onbekende of kapotte velden vallen weg of worden begrensd. */
 export function parseSkillStats(raw: unknown, rules: AdaptiveRules = ADAPTIVE_RULES): SkillStats {

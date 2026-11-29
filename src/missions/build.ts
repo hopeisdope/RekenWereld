@@ -16,6 +16,8 @@ export interface Adaptation {
   needsPractice(skill: SkillId): boolean;
   /** Maximaal aantal opdrachten per ronde. */
   maxTasks: number;
+  /** Tafels die de ouder heeft gekozen (keersommen en telrijen); ontbreekt = tafel van 2. */
+  tables?: readonly number[];
 }
 
 /** De vaardigheid van een opdracht (de bewerking heet hetzelfde als de vaardigheid). */
@@ -46,8 +48,10 @@ export function buildTask(
   seen = new Set<string>(),
   shift = 0,
   avoidAnswers: readonly number[] = [],
+  tables?: readonly number[],
 ): Task {
   const lv = { ...levelOf(spec.skill, adaptedLevel(spec, shift)), ...spec.tweak };
+  if (tables?.length) lv.tables = tables;
   // Op een getallenlijn blijft het antwoord altijd op de lijn.
   if (spec.line) lv.max = Math.min(lv.max, spec.line.max);
   // Niet hetzelfde getal als de opdracht ervoor/erna, en liefst geen dubbele opgave in de ronde.
@@ -68,6 +72,7 @@ export function buildTask(
     support: shift < 0 ? 'concrete' : (spec.support ?? 'concrete'),
     theme: mission.theme,
     spec,
+    ...(spec.notation ? { notation: spec.notation } : {}),
   };
   if (interaction === 'choice') task.choices = choicesFor(ex, lv, rng);
   if (interaction === 'numberline') task.line = spec.line ?? { min: 0, max: lv.max };
@@ -100,7 +105,7 @@ export function buildRoundTasks(mission: Mission, round: number, rng: Rng, adapt
   const tasks: Task[] = [];
   for (const spec of withRepetition(r.specs, adapt)) {
     const prev = tasks[tasks.length - 1];
-    tasks.push(buildTask(spec, mission, rng, seen, adapt?.shift(spec.skill) ?? 0, prev ? [prev.exercise.answer] : []));
+    tasks.push(buildTask(spec, mission, rng, seen, adapt?.shift(spec.skill) ?? 0, prev ? [prev.exercise.answer] : [], adapt?.tables));
   }
   return tasks;
 }
@@ -109,14 +114,22 @@ export function buildRoundTasks(mission: Mission, round: number, rng: Rng, adapt
  * Na een niveau-wijziging midden in een ronde: maak de nog komende opdrachten
  * van die vaardigheid opnieuw op het nieuwe niveau. Eerdere opdrachten blijven.
  */
-export function rebuildUpcoming(tasks: readonly Task[], fromIndex: number, skill: SkillId, mission: Pick<Mission, 'theme'>, rng: Rng, shift: number): Task[] {
+export function rebuildUpcoming(
+  tasks: readonly Task[],
+  fromIndex: number,
+  skill: SkillId,
+  mission: Pick<Mission, 'theme'>,
+  rng: Rng,
+  shift: number,
+  tables?: readonly number[],
+): Task[] {
   const seen = new Set(tasks.map((t) => exerciseKey(t.exercise)));
   const out = [...tasks];
   for (let i = fromIndex; i < out.length; i++) {
     const t = out[i];
     if (!t.spec || t.spec.skill !== skill) continue;
     const neighbours = [out[i - 1], out[i + 1]].filter(Boolean).map((n) => n.exercise.answer);
-    out[i] = buildTask(t.spec, mission, rng, seen, shift, neighbours);
+    out[i] = buildTask(t.spec, mission, rng, seen, shift, neighbours, tables);
   }
   return out;
 }

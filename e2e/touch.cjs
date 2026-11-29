@@ -134,14 +134,14 @@ const { sleep, tap } = h;
   const rm = await h.launch({ width: 1180, height: 820 }, { reducedMotion: 'reduce' });
   try {
     await tap(rm.page, '.play-button');
-    for (const id of ['voetstappen', 'appelmand', 'rivier']) {
+    for (const id of ['voetstappen', 'appelmand', 'rivier', 'kippenhok']) {
       await tap(rm.page, `.mission-tile[data-mission="${id}"]`);
       await h.playMission(rm.page, `rm-${id}`);
       await tap(rm.page, '.result .play-button.next');
       await rm.page.waitForSelector('.mission-tile');
     }
     const anims = await rm.page.evaluate(() => getComputedStyle(document.querySelector('.play-button, .mission-tile.suggested') ?? document.body).animationName);
-    r.step(10, `Beperk beweging, liggend 1180×820: alle drie missies speelbaar; animaties uit (${anims})`, rm.errors.length === 0 && (anims === 'none' || anims === ''));
+    r.step(10, `Beperk beweging, liggend 1180×820: alle vier missies speelbaar; animaties uit (${anims})`, rm.errors.length === 0 && (anims === 'none' || anims === ''));
   } catch (e) {
     r.step(10, `Beperk beweging: afgebroken: ${e.message.split('\n')[0]}`, false);
   } finally {

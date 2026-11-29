@@ -5,8 +5,8 @@ import { buildRoundTasks } from '../src/missions/build';
 import { getallenbos, missions } from '../src/missions/getallenbos';
 
 describe('missies in het Getallenbos', () => {
-  it('heeft de drie missies, elk met drie rondes', () => {
-    expect(getallenbos.missionIds).toEqual(['voetstappen', 'appelmand', 'rivier']);
+  it('heeft de vier missies, elk met drie rondes', () => {
+    expect(getallenbos.missionIds).toEqual(['voetstappen', 'appelmand', 'rivier', 'kippenhok']);
     for (const id of getallenbos.missionIds) expect(missions[id].rounds).toHaveLength(3);
   });
 
