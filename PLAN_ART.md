@@ -1,6 +1,11 @@
 # Plan: emoji's en losse grafiek vervangen door eigen illustraties
 
-Status: **voorstel v3, nog niet gebouwd** (twee reviewrondes verwerkt). Eerst akkoord op de open vragen.
+Status: **goedgekeurd, besluiten genomen** (2026-11-30). Besluiten van de ouder:
+1. **Mix**: ChatGPT voor illustraties, Claude-SVG voor kleine iconen en kleinste telbare dingen.
+2. **Uil later** (na de rest).
+3. **Aanleveren via Dropbox** (map `/RekenWereld-art/inbox`; proef = de PNG's uit batch 1, vóór batch 2).
+4. **Eigen stijl** voor RekenWereld, niet die van DozenDoolhof (zie Stijlgids).
+5. Knop "stoppen, terug naar de kaart" in een opdracht: **pijl terug** (i.p.v. 🏠).
 
 ## Doel
 
@@ -9,7 +14,7 @@ consistente, mooie illustratiestijl. **Claude schrijft de prompts, de ouder laat
 afbeeldingen maken, Claude verwerkt ze en bouwt ze in.**
 
 Hoe DozenDoolhof het deed: daar leverde ChatGPT alleen het **moodboard**. De onderdelen zelf
-tekende Claude daarna als SVG met de hand. Dit plan stelt een **mix** voor (zie open vraag 1):
+tekende Claude daarna als SVG met de hand. **Besloten: mix.**
 
 - **ChatGPT-raster (WebP)** voor illustraties: dieren, kaarticonen, decoratie, appels, stenen,
   het eindscherm.
@@ -52,15 +57,27 @@ Het oudergedeelte (`screens/parent.ts`, `parentGate.ts`) valt erbuiten.
 4. **Per groep omzetten**: een groep gaat pas over als alle ids in die groep klaar zijn.
    Dus nooit een rode appel als plaatje naast een groene emoji in dezelfde som.
 
-## Stijlgids (voorstel; wordt getoetst met het stijlblad)
+## Stijlgids (eigen stijl RekenWereld; wordt getoetst met het stijlblad)
 
-- Kinderboek-cartoon, ronde vriendelijke vormen, passend bij de uil. Dikke donkerbruine
-  contour (`#3b1d0e`), licht van linksboven, één zachte glans, egale kleuren, geen fijne textuur.
+- **Zachte prentenboek-vectorstijl**: ronde, vriendelijke vormen, egale kleuren met één zachte
+  schaduwtint per vlak. Geen glans of gloss, geen fotorealisme, geen fijne textuur.
+- **Duidelijke, middeldikke contour (±2–3% van de objectbreedte) in een donkere tint van de
+  eigen kleur** (appel: donkerrood, blad: donkergroen), geen zwarte of bruine buitenlijn. Weinig
+  kleine details; de vorm moet als silhouet herkenbaar zijn (ook nodig voor de "nog te
+  vinden"-dieren via `brightness(0)`) en op ±40 px nog leesbaar. (DozenDoolhof heeft juist glans en een dikke bruine
+  contour; dat doen we hier bewust niet.)
+- **Warm bospalet**: bosgroen, appelrood, zonnegeel (`#ffd34d`, de accentkleur van de app),
+  hemelsblauw, warm bruin, crème.
 - **Transparante achtergrond**, object gecentreerd, vult ±85% van 1024×1024, niets afgesneden,
   geen grondschaduw. **Geen tekst, letters of cijfers.**
-- Telbare voorwerpen: **precies één** per beeld. Rode en groene appel duidelijk verschillend:
-  ze onderscheiden de twee getallen in een optelsom.
-- Dieren: vriendelijk, heel zichtbaar, geen bestaande figuren of merken.
+- Telbare voorwerpen: **precies één** per beeld.
+- **Rode en groene appel ook voor kleurenblinden te onderscheiden**: de groene appel is duidelijk
+  lichter (geelgroen) én verschilt in vorm of detail (twee blaadjes tegenover één). Ze
+  onderscheiden de twee getallen in een optelsom.
+- **Claude-SVG's volgen dezelfde regels** (contourdikte, palet, geen glans), zodat de
+  mix-onderdelen niet afwijken.
+- Dieren: vriendelijk, heel zichtbaar, zittend of staand van voren/licht 3/4, geen bestaande
+  figuren of merken.
 
 ## Prompts
 
@@ -71,23 +88,33 @@ ouder (één voorwerp, transparant, niets afgesneden, geen tekst).
 Tips bovenaan: één chat per batch, eerst het stijlblad uploaden, één afbeelding per prompt
 (geen rasters), bij twijfel opnieuw genereren, en downloaden als PNG.
 
-## Aanleveren (eerst bewijzen met één proefbestand, vóór batch 1)
+## Aanleveren
 
-De proef: één echte ChatGPT-PNG met transparante achtergrond via de gekozen route. Het
-bestand op schijf moet dezelfde controle doorstaan als het script: randpixels alfa 0 en
-≥ 25% volledig transparant. Pas daarna kiezen we de route; slaagt de chat niet, dan Dropbox.
+**Route: Dropbox**, map `/RekenWereld-art/inbox` (gemaakt na toestemming van de ouder). De
+ouder zet daar de PNG's; Claude haalt ze op via de Dropbox-koppeling (tijdelijke downloadlink,
+bereikbaar via de netwerkproxy: gecontroleerd op 2026-11-30).
 
-| Route | Hoe | Plus | Min |
-|---|---|---|---|
-| Chat-bijlage | PNG in deze chat plakken | geen extra stappen; komt als PNG-bestand op schijf | **nog te bewijzen** of transparantie blijft (een eerdere screenshot kwam binnen als RGBA, maar had geen transparante pixels); verkleind tot ±670 px: genoeg voor 512 px, weinig speling als het object klein in beeld staat |
-| Dropbox-map | ouder zet PNG's in een map; Claude haalt op via de Dropbox-koppeling | originelen in volle grootte | downloaden moet door de netwerkproxy; eerst testen |
-| Branch `art-inbox` | upload via GitHub-website naar een aparte branch, nooit gemerged | volle grootte | originelen blijven in de geschiedenis van een publieke repo; extra deploy-/branchgedoe |
+**Proef** = de PNG's uit batch 1 (appel, vos): na downloaden moeten ze de transparantiecontrole
+van het script doorstaan (randpixels alfa 0, ≥ 25% volledig transparant). Lukt dat niet, dan
+eerst uitzoeken waar de transparantie verloren gaat (vaak: opslaan via Foto's op iPad, zie
+`art/PROMPTS.md`) en anders terug naar de ouder voor een andere route.
+
+Overwogen alternatieven:
+
+| Route | Plus | Min |
+|---|---|---|
+| Chat-bijlage | geen extra stappen | onbewezen of transparantie blijft; verkleind tot ±670 px |
+| Branch `art-inbox` | volle grootte | originelen voorgoed in de geschiedenis van een publieke repo |
 
 Niet via `main`: een upload daar is een commit zonder review, start een deploy en zet
 originelen voorgoed in de publieke geschiedenis.
 
 ## Verwerken
 
+- **Stijlblad apart**: `stijlblad.png` is bewust niet transparant. Het script herkent het aan de
+  naam (`--moodboard`): alleen verkleinen naar `art/stijlblad.webp` (1024 px, ≤ 150 KB), geen
+  transparantiecontrole, nooit naar `src/assets/art/`. Alle andere bestanden moeten een geldige
+  ArtId als naam hebben, anders weigert het script ze.
 - Script `scripts/art.mjs` met `sharp` als devDependency (prebuilt, geen netwerk tijdens het
   draaien). Het staat los van `npm run check` en CI: het draait alleen als er beelden
   binnenkomen. Wat het doet:
@@ -149,17 +176,17 @@ originelen voorgoed in de publieke geschiedenis.
    `e2e/art.cjs`. Het kind ziet niets veranderen. `tests/world.test.ts:67` (controleert
    emoji-rewards) gaat bewust mee naar ids; dat is een gevolg van de nieuwe datavorm, geen
    versoepeling.
-1. **Stijlblad** + proef (appel, ei) + proef van de aanleverroute → de ouder kiest.
+1. **Stijlblad** + proef (rode appel, vos: test ook de dierstijl voor batch 4) + proef van de
+   Dropbox-route → de ouder kiest.
 2. **Telbare voorwerpen en hints**: appel rood/groen, steen (ChatGPT); ei, stip, pootafdruk,
    nestje (SVG); weegschaal-hint.
 3. **Kaart**: 4 missie-iconen, gebiedsicoon, 5 decoratie-items, kikker op de getallenlijn.
 4. **Verzameling**: 12 dieren.
-5. **Status en hand**: slot, open slot, vinkje, ster aan/uit, ▶, wijzende hand (SVG of ChatGPT,
-   zie open vraag 1).
+5. **Status en hand**: slot, open slot, vinkje, ster aan/uit, ▶, wijzende hand (SVG, besluit 1).
 6. **Bediening en feest**: luidspreker aan/uit, vraagteken, pijlen, opnieuw, ouders,
-   ogen/hand-badge, feest, lampje. Vereist een antwoord op open vraag 5.
+   ogen/hand-badge, feest, lampje. De 🏠 in een opdracht wordt een **pijl terug** (besluit 5).
 7. *(optioneel)* Achtergronden startscherm en kaart.
-8. *(optioneel)* App-iconen; nieuwe uil (zie open vraag 2).
+8. *(later, besluit 2)* App-iconen; nieuwe uil.
 
 ## Tests
 
@@ -196,7 +223,7 @@ originelen voorgoed in de publieke geschiedenis.
 - **Rechten**: door ChatGPT gemaakte beelden mag de ouder gebruiken. Geen bestaande figuren of
   merken, en geen foto's van het kind.
 
-## Open vragen voor jou
+## Open vragen (beantwoord, zie Status bovenaan)
 
 1. **Mix (advies) of alles via ChatGPT?** Bij de mix maakt ChatGPT de illustraties en tekent
    Claude de kleine iconen en de kleinste telbare voorwerpen als SVG in dezelfde stijl. Dat is

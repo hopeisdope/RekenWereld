@@ -11,8 +11,10 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Volgende
 
-- [ ] Grafiek vervangen (emoji → eigen illustraties via ChatGPT-prompts): plan `PLAN_ART.md`
-  goedgekeurd door de reviewer; wacht op antwoorden van de ouder (5 open vragen), dan batch 0
+- [ ] Grafiek vervangen (emoji → eigen illustraties): plan `PLAN_ART.md`, besluiten genomen
+  (mix, uil later, Dropbox `/RekenWereld-art/inbox`, eigen stijl, pijl terug i.p.v. 🏠 in een
+  opdracht). Batch 1-prompts in `art/PROMPTS.md`
+  (stijlblad + proef appel/vos) → ouder genereert; ondertussen batch 0 (fundament)
 - [ ] Open punten uit BRUIKBAARHEID.md: sleep-voorwerpen/vakjes < 88 px (uitzondering vastleggen of
   indeling aanpassen), smalle stenen op de getallenlijn tot 20, lege vergelijk-knop bij 0
 - [ ] `e2e/nonreading.cjs` faalt soms bij ordenen in ronde 3 ("antwoord 1,2,3 niet goed"), slaagt bij
@@ -20,7 +22,6 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 - [ ] `e2e/*.cjs` in CI draaien (Playwright als devDependency)
 - [ ] Export/import van voortgang (Safari wist opslag na 7 dagen niet gebruiken, behalve op beginscherm)
 - [ ] Hervatten bewaart nu één onderbroken ronde; bij starten van een andere missie vervalt die
-- [ ] Definitieve illustraties (missie-iconen, dieren) als eigen SVG i.p.v. emoji
 - [ ] Opgenomen stem voor instructies (bv. eigen opnames van een ouder) als de iPad-stemmen niet goed genoeg klinken
 
 ## Open vragen
@@ -33,8 +34,6 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 - Getal zoeken is 'hetzelfde getal vinden'; hoor-naar-symbool alleen met spraak. Voldoende?
 - Vergelijken vraagt alleen "meer"; "minder" vraagt een symbool dat zonder lezen werkt. Nodig?
 - 🏠 stopt direct zonder bevestiging (voortgang wordt bewaard): per ongeluk tikken een probleem?
-- Tijdens een opdracht staat nog 🏠 (stoppen → terug naar de kaart). Ook vervangen, nu het huisje
-  op kaart en beginscherm "naar alle spelletjes" betekent?
 - Minimale iPadOS-versie van de doel-iPads? (nu uitgegaan van 15+)
 
 ## Klaar
