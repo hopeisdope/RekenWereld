@@ -11,6 +11,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Volgende
 
+- [ ] Grafiek vervangen (emoji → eigen illustraties via ChatGPT-prompts): plan `PLAN_ART.md`
+  goedgekeurd door de reviewer; wacht op antwoorden van de ouder (5 open vragen), dan batch 0
 - [ ] Open punten uit BRUIKBAARHEID.md: sleep-voorwerpen/vakjes < 88 px (uitzondering vastleggen of
   indeling aanpassen), smalle stenen op de getallenlijn tot 20, lege vergelijk-knop bij 0
 - [ ] `e2e/nonreading.cjs` faalt soms bij ordenen in ronde 3 ("antwoord 1,2,3 niet goed"), slaagt bij
