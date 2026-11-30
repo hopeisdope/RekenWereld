@@ -86,7 +86,7 @@ export function mapScreen(
   // De uil staat naast de aangewezen missie en wijst ernaar.
   const target = GETALLENBOS_MAP.nodes[suggested];
   const onRight = target.x < 50;
-  owl.style.left = `${onRight ? target.x + 17 : target.x - 17}%`;
+  owl.style.left = `${onRight ? target.x + 19 : target.x - 19}%`;
   owl.style.top = `${target.y - 4}%`;
   setPose(owl, 'point', onRight); // rechts van de missie → spiegelen zodat hij naar links wijst
   map.append(owl);

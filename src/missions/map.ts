@@ -19,24 +19,29 @@ export interface AreaMap {
   decor: readonly (readonly [string, number, number, number])[];
 }
 
+/*
+ * Indeling als een Z: onderaan voetstappen → appelmand, schuin omhoog naar de rivier,
+ * bovenaan rivier → kippenhok. Een missie (ring + sterren) is ±21% breed en ±28% hoog;
+ * de middelpunten liggen minstens 34% uit elkaar, zodat er ruimte blijft voor de uil
+ * (die 19% naast de aangewezen missie staat) en de wijzende hand erboven.
+ */
 export const GETALLENBOS_MAP: AreaMap = {
   nodes: {
-    voetstappen: { x: 24, y: 76, icon: 'paw' }, // eigen pootafdruk (🐾 toont er twee)
-    appelmand: { x: 72, y: 56, icon: '🧺' },
-    rivier: { x: 32, y: 28, icon: '🐸' },
-    kippenhok: { x: 76, y: 28, icon: '🐔' },
+    voetstappen: { x: 22, y: 78, icon: 'paw' }, // eigen pootafdruk (🐾 toont er twee)
+    appelmand: { x: 76, y: 76, icon: '🧺' },
+    rivier: { x: 22, y: 36, icon: '🐸' },
+    kippenhok: { x: 76, y: 36, icon: '🐔' },
   },
-  trail: 'M 10 96 C 14 88, 18 82, 24 76 C 36 66, 56 72, 72 56 C 84 44, 58 36, 32 28 C 44 20, 62 38, 76 28',
+  trail: 'M 6 98 C 10 90, 14 84, 22 78 C 40 70, 58 84, 76 76 C 92 68, 44 58, 22 36 C 40 26, 58 46, 76 36',
   // Hoog op de kaart, zodat de kikker en het kippenhok er net onder passen.
   river: 'M -5 6 C 20 -4, 40 16, 60 4 S 90 -2, 105 8 L 105 16 C 88 10, 72 18, 58 14 S 22 10, -5 18 Z',
   decor: [
-    ['🌲', 8, 52, 9],
-    ['🌳', 86, 80, 10],
-    ['🌲', 94, 46, 7],
-    ['🍄', 48, 88, 5],
-    ['🌼', 56, 48, 4],
-    ['🌳', 86, 62, 8],
-    ['🪨', 14, 34, 5],
-    ['🌲', 60, 90, 7],
+    ['🌲', 6, 58, 8],
+    ['🌳', 94, 56, 8],
+    ['🌲', 50, 94, 7],
+    ['🍄', 36, 94, 5],
+    ['🌼', 62, 56, 4],
+    ['🌳', 94, 96, 7],
+    ['🪨', 50, 26, 5],
   ],
 };

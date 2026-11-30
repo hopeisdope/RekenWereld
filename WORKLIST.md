@@ -37,6 +37,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Klaar
 
+- [x] Kaart minder krap: vier missies als Z-pad, uil verder naast de missie, hand links van het
+  badge; `e2e/map.cjs` controleert overlap op iPad/iPad mini staand en liggend (2026-11-30)
 - [x] Reviewer-agent (`.claude/agents/reviewer.md`): elk plan en elke commit eerst goedgekeurd;
   commit-msg-hook eist `Reviewed-by: reviewer-agent` (2026-11-30)
 - [x] Tafels: missie Het kippenhok (groepjes, sprongen, keersommen), tafels 2/5/10 kiesbaar voor

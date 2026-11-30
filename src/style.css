@@ -112,7 +112,7 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
   pointer-events: none;
 }
 .point-right { animation: nudge-right 1s ease-in-out infinite; }
-.point-down { position: absolute; top: -56px; left: 50%; animation: nudge-down 1s ease-in-out infinite; }
+.point-down { position: absolute; top: -56px; left: 50%; transform: translate(-50%, 0); /* ook gecentreerd als animaties uit staan */ animation: nudge-down 1s ease-in-out infinite; }
 
 /* Wijzende hand op een antwoordknop of steen */
 .pointer-hand {
@@ -847,7 +847,8 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .node.status-locked .node-ring { background: rgba(255, 255, 255, 0.55); }
 .node.status-locked .stars { visibility: hidden; }
 .node.suggested .node-ring { animation: glow-ring 1.6s ease-in-out infinite; }
-.node .point-down { top: -64px; }
+/* Kaart: hand iets kleiner en links van het midden, zodat hij niet over het ▶/🔒-badge rechtsboven valt. */
+.node .point-down { top: -60px; left: 32%; font-size: clamp(48px, 7vmin, 72px); }
 .node.nope { animation: shake 0.4s ease-in-out; }
 .node.unlocking .node-icon { animation: unlock-pop 1s ease-out 0.4s both; }
 .node.unlocking::after {
