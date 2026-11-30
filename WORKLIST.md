@@ -37,6 +37,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Klaar
 
+- [x] Reviewer-agent (`.claude/agents/reviewer.md`): elk plan en elke commit eerst goedgekeurd;
+  commit-msg-hook eist `Reviewed-by: reviewer-agent` (2026-11-30)
 - [x] Tafels: missie Het kippenhok (groepjes, sprongen, keersommen), tafels 2/5/10 kiesbaar voor
   ouders, meteen open; e2e bijgewerkt (4 missies, 12 rondes) (2026-11-29)
 - [x] Kaart: 🏠 (terug naar begin) vervangen door SVG-tandwiel; portal-huisje ook rechtsboven op het

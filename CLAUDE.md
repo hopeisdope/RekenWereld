@@ -33,6 +33,20 @@ npm run check                # lint + typecheck + tests + build, zoals CI
   geen feature-branches tenzij daar expliciet om gevraagd wordt.
 - Elke push naar `main` publiceert naar GitHub Pages: draai vooraf `npm run check`.
 
+## Review (verplicht)
+- De reviewer-agent (`.claude/agents/reviewer.md`, subagent `reviewer`) keurt **elk plan** en
+  **elke commit** goed voordat er gebouwd, gecommit of gepusht wordt.
+- Plan: na het schrijven van een plan (`PLAN_*.md` of een plan in de chat) eerst de reviewer;
+  bevindingen verwerken; pas bouwen na `OORDEEL: GOEDGEKEURD`.
+- Commit: eerst `git add`, `npm run check` en (bij wijzigingen in `src/`, `e2e/`, `public/`,
+  `index.html`, `vite.config.ts` of afhankelijkheden in `package.json`) de e2e-tests. Dan de reviewer, met het geplande commitbericht en de
+  e2e-uitkomsten. Bij `AFGEKEURD`: oplossen en opnieuw laten reviewen.
+- Na goedkeuring een trailer in het commitbericht: `Reviewed-by: reviewer-agent`. De
+  commit-msg-hook (`.githooks/commit-msg`) weigert commits zonder die regel, behalve merges,
+  reverts en `fixup!`/`squash!`/`amend!`-commits. De hook werkt alleen als hij aan staat:
+  `git config core.hooksPath .githooks` (per clone, ook in een nieuwe cloud-sessie).
+- De reviewer wijzigt zelf niets; de hoofdagent past de oplossingen toe.
+
 ## Conventies
 - Code-identifiers in het Engels; teksten voor het kind, comments en documentatie in het Nederlands.
 - `src/math` en `src/missions` blijven puur (geen DOM) en volledig unit-getest.
@@ -55,7 +69,8 @@ npm run check                # lint + typecheck + tests + build, zoals CI
 - Wereld: kaartindeling in `missions/map.ts`, regels (ontgrendelen, status, aanwijzen,
   verzameling) puur in `state/world.ts`, tekenen in `presentation/screens/map.ts`.
 - Mascotte altijd via `mascot()`/`setPose()` (SVG), niet via emoji.
-- Telbare voorwerpen moeten één ding per plaatje zijn: geen 🐾/👣 (twee afdrukken = dubbel tellen);
+- Telbare voorwerpen moeten één ding per plaatje zijn: geen 🐾/👣 (twee afdrukken = dubbel tellen),
+  geen 🪺 (nest met eieren);
   voor pootjes `PAW`/`pawSvg()` uit `presentation/visuals.ts`.
 - Nooit twee opdrachten na elkaar met hetzelfde getal (antwoord), ook niet voorbeeld → zelf
   proberen → eerste opdracht; geregeld in `missions/build.ts` en `missions/demos.ts`.

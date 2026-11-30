@@ -60,6 +60,8 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
 - Vindt het kind per ongeluk de ouderpoort (👪)? Is het oudergedeelte voor jou duidelijk?
 
 ## Let op
+- Elk plan en elke commit eerst langs de subagent `reviewer` (`.claude/agents/reviewer.md`);
+  commitbericht krijgt `Reviewed-by: reviewer-agent`, anders weigert de commit-msg-hook.
 - Push naar `main` = deploy. Afspraak: na elke commit direct naar `main` pushen.
 - `npm run check` bouwt voor base `/`; voor de e2e-tests eerst `npm run preview:pages`.
 - Pages-pad is hoofdlettergevoelig: `/RekenWereld/`.
