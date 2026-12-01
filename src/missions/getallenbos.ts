@@ -15,15 +15,14 @@ export const voetstappen: Mission = {
   areaId: 'getallenbos',
   title: 'De verdwenen voetstappen',
   goal: 'Tellen, getallen herkennen, de telrij, vergelijken en ordenen tot 20.',
-  emoji: '🐾',
   theme: 'paws',
   rounds: [
     // 1. Tellen en herkennen tot 10
-    { reward: '🦊', specs: [c('count', 0), c('count', 1), c('recognize', 0), c('count', 1), c('recognize', 0), c('recognize', 0)] },
+    { reward: 'fox', specs: [c('count', 0), c('count', 1), c('recognize', 0), c('count', 1), c('recognize', 0), c('recognize', 0)] },
     // 2. Tot 20 en de telrij
-    { reward: '🐿️', specs: [c('count', 2), c('recognize', 1), c('missing', 0), c('count', 2), c('missing', 0), a('missing', 1)] },
+    { reward: 'squirrel', specs: [c('count', 2), c('recognize', 1), c('missing', 0), c('count', 2), c('missing', 0), a('missing', 1)] },
     // 3. Vergelijken en ordenen
-    { reward: '🦌', specs: [c('compare', 0), c('compare', 1), c('order', 0), c('compare', 2), a('order', 0), a('order', 1)] },
+    { reward: 'deer', specs: [c('compare', 0), c('compare', 1), c('order', 0), c('compare', 2), a('order', 0), a('order', 1)] },
   ],
 };
 
@@ -33,15 +32,14 @@ export const appelmand: Mission = {
   areaId: 'getallenbos',
   title: 'De appelmand',
   goal: 'Optellen en aftrekken tot 10, splitsen en aanvullen tot 10.',
-  emoji: '🍎',
   theme: 'apples',
   rounds: [
     // 1. Hoeveelheid maken (slepen), dan optellen met appels, daarna alleen met getallen
-    { reward: '🦔', specs: [c('build', 0), c('build', 1), c('add', 0), c('add', 1), a('add', 1), a('add', 1)] },
+    { reward: 'hedgehog', specs: [c('build', 0), c('build', 1), c('add', 0), c('add', 1), a('add', 1), a('add', 1)] },
     // 2. Aftrekken (appels opeten)
-    { reward: '🐛', specs: [c('subtract', 0), c('subtract', 0), c('subtract', 1), c('subtract', 1), a('subtract', 1), a('subtract', 1)] },
+    { reward: 'caterpillar', specs: [c('subtract', 0), c('subtract', 0), c('subtract', 1), c('subtract', 1), a('subtract', 1), a('subtract', 1)] },
     // 3. Splitsen en aanvullen tot 10
-    { reward: '🐞', specs: [c('split', 0), c('split', 1), a('split', 1), c('makeTen', 0, { interaction: 'drag' }), c('makeTen', 1, { interaction: 'drag' }), a('makeTen', 1)] },
+    { reward: 'ladybug', specs: [c('split', 0), c('split', 1), a('split', 1), c('makeTen', 0, { interaction: 'drag' }), c('makeTen', 1, { interaction: 'drag' }), a('makeTen', 1)] },
   ],
 };
 
@@ -63,15 +61,14 @@ export const rivier: Mission = {
   areaId: 'getallenbos',
   title: 'De rivier oversteken',
   goal: 'Optellen en aftrekken als sprongen op de getallenlijn tot 10 en tot 20.',
-  emoji: '🐸',
   theme: 'frog',
   rounds: [
     // 1. Vooruit springen tot 10
-    { reward: '🦦', specs: [jump('add', 1, 2, line10), jump('add', 1, 3, line10), jump('add', 1, 3, line10), jump('add', 1, 4, line10), jump('add', 1, 4, line10, 'abstract'), jump('add', 1, 4, line10, 'abstract')] },
+    { reward: 'otter', specs: [jump('add', 1, 2, line10), jump('add', 1, 3, line10), jump('add', 1, 3, line10), jump('add', 1, 4, line10), jump('add', 1, 4, line10, 'abstract'), jump('add', 1, 4, line10, 'abstract')] },
     // 2. Vooruit en terug tot 10
-    { reward: '🐟', specs: [jump('subtract', 1, 2, line10), jump('add', 1, 3, line10), jump('subtract', 1, 3, line10), jump('add', 1, 4, line10, 'abstract'), jump('subtract', 1, 4, line10, 'abstract'), jump('subtract', 1, 4, line10, 'abstract')] },
+    { reward: 'fish', specs: [jump('subtract', 1, 2, line10), jump('add', 1, 3, line10), jump('subtract', 1, 3, line10), jump('add', 1, 4, line10, 'abstract'), jump('subtract', 1, 4, line10, 'abstract'), jump('subtract', 1, 4, line10, 'abstract')] },
     // 3. Tot 20, zonder over het tiental
-    { reward: '🦆', specs: [jump('add', 2, 3, line20), jump('subtract', 2, 3, line20), jump('add', 2, 5, line20), jump('subtract', 2, 5, line20), jump('add', 2, 5, line20, 'abstract'), jump('subtract', 2, 5, line20, 'abstract')] },
+    { reward: 'duck', specs: [jump('add', 2, 3, line20), jump('subtract', 2, 3, line20), jump('add', 2, 5, line20), jump('subtract', 2, 5, line20), jump('add', 2, 5, line20, 'abstract'), jump('subtract', 2, 5, line20, 'abstract')] },
   ],
 };
 
@@ -88,22 +85,21 @@ export const kippenhok: Mission = {
   openFromStart: true,
   title: 'Het kippenhok',
   goal: 'Groepjes tellen, tellen met sprongen en de eerste keersommen (tafel van 2, en 5 en 10 als die aan staan).',
-  emoji: '🐔',
   theme: 'eggs',
   rounds: [
     // 1. Groepjes van gelijke grootte: eieren in nestjes, met 2 + 2 + 2 eronder
-    { reward: '🐥', specs: [c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated)] },
+    { reward: 'chick', specs: [c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated), c('multiply', 0, repeated)] },
     // 2. Tellen met sprongen (2, 4, 6 …) en het ×-teken bij de nestjes
-    { reward: '🐇', specs: [c('skipCount', 0), c('skipCount', 0), c('multiply', 0), c('skipCount', 1), c('multiply', 1), a('skipCount', 1)] },
+    { reward: 'rabbit', specs: [c('skipCount', 0), c('skipCount', 0), c('multiply', 0), c('skipCount', 1), c('multiply', 1), a('skipCount', 1)] },
     // 3. Keersommen met alleen getallen (nestjes alleen als hint)
-    { reward: '🐑', specs: [c('multiply', 0), a('multiply', 0), a('multiply', 1), a('skipCount', 1), a('multiply', 1), a('multiply', 1)] },
+    { reward: 'sheep', specs: [c('multiply', 0), a('multiply', 0), a('multiply', 1), a('skipCount', 1), a('multiply', 1), a('multiply', 1)] },
   ],
 };
 
 export const getallenbos: Area = {
   id: 'getallenbos',
   name: 'Het Getallenbos',
-  emoji: '🌳',
+  icon: 'tree-leafy',
   missionIds: [voetstappen.id, appelmand.id, rivier.id, kippenhok.id],
 };
 

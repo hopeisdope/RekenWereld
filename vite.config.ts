@@ -9,6 +9,8 @@ const base = process.env.BASE_PATH ?? '/';
 export default defineConfig({
   base,
   build: {
+    // Elk plaatje een eigen bestand in de precache, niet als base64 in de JS (PLAN_ART.md).
+    assetsInlineLimit: 0,
     target: 'safari15',
     outDir: 'dist',
     assetsDir: 'assets',

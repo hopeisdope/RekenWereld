@@ -1,3 +1,4 @@
+import type { ArtId } from '../missions/art';
 import type { Mission } from '../missions/types';
 import type { Progress } from './progress';
 import type { ResumePoint } from './resume';
@@ -58,7 +59,7 @@ export function newlyUnlocked(order: readonly WorldMission[], before: Progress, 
 }
 
 /** Verzamelobjecten: per missie de beloning van elke voltooide ronde. */
-export function collection(missions: readonly Mission[], p: Progress): { missionId: string; reward: string; found: boolean }[] {
+export function collection(missions: readonly Mission[], p: Progress): { missionId: string; reward: ArtId; found: boolean }[] {
   return missions.flatMap((m) => m.rounds.map((r, i) => ({ missionId: m.id, reward: r.reward, found: done(p, m.id) > i })));
 }
 

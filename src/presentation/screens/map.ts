@@ -3,18 +3,19 @@ import { getallenbos, missions } from '../../missions/getallenbos';
 import type { Progress } from '../../state/progress';
 import type { ResumePoint } from '../../state/resume';
 import { collection, missionStatus, suggestedMission, toWorld } from '../../state/world';
+import type { ArtId } from '../../missions/art';
+import { art } from '../art';
 import { bigButton, el } from '../dom';
 import { mascot, setPose } from '../mascot';
 import { playSound } from '../sound';
 import { speak } from '../speech';
 import { gearSvg, portalButton } from '../portal';
 import { PICK_MISSION, TO_START_LABEL } from '../texts';
-import { thing } from '../visuals';
 import { starRow } from '../widgets';
 import type { Screen } from './types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const BADGE: Record<string, string> = { locked: '🔒', inProgress: '▶', completed: '✔', available: '' };
+const BADGE: Record<string, ArtId | null> = { locked: 'lock', inProgress: 'play', completed: 'check', available: null };
 
 /**
  * Kaart van Het Getallenbos. Eén primaire actie: de missie waar de uil naar
@@ -33,7 +34,10 @@ export function mapScreen(
   const order = toWorld(getallenbos.missionIds.map((id) => missions[id]));
   const suggested = suggestedMission(order, progress, resume);
   const map = el('div', { class: 'map', role: 'group', 'aria-label': getallenbos.name });
-  map.append(drawBackground());
+  map.append(drawBackground(), drawDecor());
+  // Versiering schaalt mee met de kaart: --map-w is de breedte van de kaart in px.
+  const sizer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(([e]) => map.style.setProperty('--map-w', `${e.contentRect.width}px`));
+  sizer?.observe(map);
 
   const owl = mascot('point', 'map-owl');
   const timers: number[] = [];
@@ -46,7 +50,7 @@ export function mapScreen(
     const ring = el(
       'span',
       { class: 'node-ring', style: `--done:${roundsDone / m.rounds.length}` },
-      el('span', { class: 'node-icon', 'aria-hidden': 'true' }, thing(node.icon)),
+      el('span', { class: 'node-icon', 'aria-hidden': 'true' }, art(node.icon)),
     );
     const button = el(
       'button',
@@ -61,9 +65,10 @@ export function mapScreen(
         'aria-label': `${m.title}${status === 'locked' ? ' (op slot)' : ''}`,
       },
       ring,
-      BADGE[status] ? el('span', { class: `node-badge badge-${status}`, 'aria-hidden': 'true' }, BADGE[status]) : null,
+      BADGE[status] ? el('span', { class: `node-badge badge-${status}`, 'aria-hidden': 'true' }, art(BADGE[status])) : null,
+      justUnlocked.includes(id) ? el('span', { class: 'unlock-badge', 'aria-hidden': 'true' }, art('unlock')) : null,
       starRow(roundsDone, m.rounds.length),
-      id === suggested ? el('span', { class: 'point-down', 'aria-hidden': 'true' }, '👇') : null,
+      id === suggested ? el('span', { class: 'point-down', 'aria-hidden': 'true' }, art('hand-down')) : null,
     );
     button.addEventListener('click', () => {
       if (status === 'locked') {
@@ -102,7 +107,7 @@ export function mapScreen(
       shelf.append(group);
       last = c.missionId;
     }
-    const animal = el('button', { type: 'button', class: c.found ? 'animal found' : 'animal', disabled: !c.found, 'aria-label': c.found ? 'Gevonden dier' : 'Nog te vinden' }, c.reward);
+    const animal = el('button', { type: 'button', class: c.found ? 'animal found' : 'animal', disabled: !c.found, 'aria-label': c.found ? 'Gevonden dier' : 'Nog te vinden' }, art(c.reward));
     animal.addEventListener('click', () => {
       animal.classList.remove('jump');
       void animal.offsetWidth;
@@ -122,30 +127,39 @@ export function mapScreen(
     el: el(
       'main',
       { class: 'screen map-screen select' },
-      el('header', { class: 'topbar' }, home, el('h1', {}, el('span', { 'aria-hidden': 'true' }, `${getallenbos.emoji} `), getallenbos.name), portal),
+      el('header', { class: 'topbar' }, home, el('h1', {}, el('span', { class: 'area-icon', 'aria-hidden': 'true' }, art(getallenbos.icon)), ' ', getallenbos.name), portal),
       map,
       shelf,
     ),
     destroy() {
       timers.forEach((t) => window.clearTimeout(t));
+      sizer?.disconnect();
     },
   };
 }
 
-/** Pad, rivier en versiering als SVG (schaalt mee met de kaart). */
+/**
+ * Versiering (bomen, paddenstoel, …) als HTML-laag op %-posities, net als de missies, zodat er
+ * later plaatjes in kunnen. Grootte in % van de kaartbreedte; onderkant op de y-positie.
+ */
+function drawDecor(): HTMLElement {
+  const layer = el('div', { class: 'map-decor', 'aria-hidden': 'true' });
+  for (const [id, x, y, size] of GETALLENBOS_MAP.decor) {
+    layer.append(el('span', { class: 'decor', style: `left:${x}%;top:${y}%;font-size:calc(var(--map-w, 600px) * ${size} / 100)` }, art(id)));
+  }
+  return layer;
+}
+
+/** Pad en rivier als SVG (schaalt mee met de kaart). */
 function drawBackground(): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 100 100');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.setAttribute('class', 'map-bg');
   svg.setAttribute('aria-hidden', 'true');
-  const decor = GETALLENBOS_MAP.decor
-    .map(([emoji, x, y, size]) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${emoji}</text>`)
-    .join('');
   svg.innerHTML = `
     <path class="map-river" d="${GETALLENBOS_MAP.river}"/>
     <path class="map-trail-edge" d="${GETALLENBOS_MAP.trail}"/>
-    <path class="map-trail" d="${GETALLENBOS_MAP.trail}"/>
-    ${decor}`;
+    <path class="map-trail" d="${GETALLENBOS_MAP.trail}"/>`;
   return svg;
 }

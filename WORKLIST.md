@@ -11,10 +11,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Volgende
 
-- [ ] Grafiek vervangen (emoji → eigen illustraties): plan `PLAN_ART.md`, besluiten genomen
-  (mix, uil later, Dropbox `/RekenWereld-art/inbox`, eigen stijl, pijl terug i.p.v. 🏠 in een
-  opdracht). Batch 1-prompts in `art/PROMPTS.md`
-  (stijlblad + proef appel/vos) → ouder genereert; ondertussen batch 0 (fundament)
+- [ ] Grafiek vervangen (emoji → eigen illustraties): plan `PLAN_ART.md`. Batch 0 (fundament) klaar;
+  wacht op batch 1 van de ouder (stijlblad, appel, vos in Dropbox `/RekenWereld-art/inbox`)
 - [ ] Open punten uit BRUIKBAARHEID.md: sleep-voorwerpen/vakjes < 88 px (uitzondering vastleggen of
   indeling aanpassen), smalle stenen op de getallenlijn tot 20, lege vergelijk-knop bij 0
 - [ ] `e2e/nonreading.cjs` faalt soms bij ordenen in ronde 3 ("antwoord 1,2,3 niet goed"), slaagt bij
@@ -40,6 +38,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 - [x] Zuiniger reviewen: reviewer op Sonnet, één review per fase vóór de push naar `main` i.p.v.
   per commit, pre-push-hook bewaakt `main`, afspraken over korte sessies en schermafdrukken (CLAUDE.md)
+- [x] Art batch 0: namen i.p.v. emoji (`missions/art.ts`), `art()` met emoji-fallback, vinkje en
+  open slot als element, kaartversiering als HTML-laag; `tests/art.test.ts`, `e2e/art.cjs` (2026-11-30)
 - [x] Kaart minder krap: vier missies als Z-pad, uil verder naast de missie, hand links van het
   badge; `e2e/map.cjs` controleert overlap op iPad/iPad mini staand en liggend (2026-11-30)
 - [x] Reviewer-agent (`.claude/agents/reviewer.md`): elk plan en elke commit eerst goedgekeurd;

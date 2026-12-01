@@ -64,7 +64,7 @@ describe('verzamelobjecten', () => {
   it('één dier per voltooide ronde, twaalf in totaal', () => {
     const all = collection(Object.values(missions), prog(1, 0, 3, 1));
     expect(all).toHaveLength(12);
-    expect(all.filter((c) => c.found).map((c) => c.reward)).toEqual(['🦊', '🦦', '🐟', '🦆', '🐥']);
+    expect(all.filter((c) => c.found).map((c) => c.reward)).toEqual(['fox', 'otter', 'fish', 'duck', 'chick']);
     expect(new Set(all.map((c) => c.reward)).size).toBe(12);
   });
 });

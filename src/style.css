@@ -114,19 +114,6 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .point-right { animation: nudge-right 1s ease-in-out infinite; }
 .point-down { position: absolute; top: -56px; left: 50%; transform: translate(-50%, 0); /* ook gecentreerd als animaties uit staan */ animation: nudge-down 1s ease-in-out infinite; }
 
-/* Wijzende hand op een antwoordknop of steen */
-.pointer-hand {
-  position: absolute;
-  right: -10px;
-  bottom: -34px;
-  font-size: 56px;
-  line-height: 1;
-  pointer-events: none;
-  z-index: 3;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
-  animation: tap 1s ease-in-out infinite;
-}
-.stone .pointer-hand { right: auto; left: 50%; margin-left: -20px; bottom: -44px; font-size: 44px; }
 
 /* ---------- Knoppen ---------- */
 
@@ -376,8 +363,7 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .choice:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 var(--accent-dark); }
 .choice.wrong { background: #e4e4e4; color: #8a8a8a; box-shadow: 0 8px 0 #c4c4c4; }
 .choice.right { background: var(--good); color: #fff; box-shadow: 0 8px 0 #1b5e20; animation: pop 0.4s ease-out; }
-.choice.right::after, .stone.right::after {
-  content: '✔';
+.choice .check-badge, .stone .check-badge {
   position: absolute;
   top: -14px;
   right: -14px;
@@ -420,7 +406,7 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .stone.path { background: var(--accent); box-shadow: 0 6px 0 var(--accent-dark); }
 .stone.wrong { background: #b0bec5; color: #607d8b; box-shadow: 0 6px 0 #78909c; }
 .stone.right { background: var(--good); color: #fff; box-shadow: 0 6px 0 #1b5e20; }
-.stone.right::after { top: -18px; right: -6px; width: 32px; height: 32px; font-size: 22px; line-height: 32px; }
+.stone .check-badge { top: -18px; right: -6px; width: 32px; height: 32px; font-size: 22px; line-height: 32px; }
 .frog { position: absolute; top: -30px; font-size: clamp(40px, 6vmin, 56px); line-height: 1; }
 .frog.landed { animation: hop 0.5s ease-out; }
 .hop { position: absolute; top: 6px; font-size: 18px; font-weight: 800; color: var(--fg); }
@@ -851,8 +837,7 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .node .point-down { top: -60px; left: 32%; font-size: clamp(48px, 7vmin, 72px); }
 .node.nope { animation: shake 0.4s ease-in-out; }
 .node.unlocking .node-icon { animation: unlock-pop 1s ease-out 0.4s both; }
-.node.unlocking::after {
-  content: '🔓';
+.node .unlock-badge {
   position: absolute;
   top: 10%;
   left: 50%;
@@ -1022,3 +1007,23 @@ h1 { margin: 0; font-size: clamp(28px, 4.5vmin, 44px); text-align: center; }
 .tile-nest .nest-eggs.size-mid, .tile-nest .nest-eggs.size-big { font-size: clamp(9px, 1.5vmin, 13px); }
 .tile-nest .nest-svg { height: 16px; }
 .plus-step.show { width: 44px; }
+
+/* ---------- Plaatjes (zie PLAN_ART.md) ---------- */
+
+/* Elk plaatje is 1em × 1em, net als de emoji die het vervangt. Op iOS geen menu "Bewaar
+   afbeelding" bij lang indrukken en niet los te slepen; tikken gaat naar de knop eromheen. */
+img.art {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: middle;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+.check-badge img.art { width: 0.8em; height: 0.8em; }
+
+/* Kaartversiering: HTML-laag boven het pad, onder de missies. */
+.map-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.decor { position: absolute; transform: translate(-50%, -100%); line-height: 1; }

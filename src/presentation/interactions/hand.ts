@@ -1,3 +1,4 @@
+import { art } from '../art';
 import { el } from '../dom';
 
 /**
@@ -5,7 +6,7 @@ import { el } from '../dom';
  * ook na draaien van de iPad (opnieuw positioneren bij resize).
  */
 export class PointingHand {
-  readonly el = el('span', { class: 'float-hand', 'aria-hidden': 'true' }, '👆');
+  readonly el = el('span', { class: 'float-hand', 'aria-hidden': 'true' }, art('hand-up'));
   private target: HTMLElement | null = null;
   private readonly onResize = () => this.place();
 

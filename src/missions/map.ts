@@ -1,3 +1,5 @@
+import type { ArtId } from './art';
+
 /**
  * Indeling van de kaart van Het Getallenbos (coördinaten in procenten van een
  * vierkante kaart). Alleen data; tekenen gebeurt in presentation/screens/map.ts.
@@ -6,7 +8,7 @@ export interface MapNode {
   x: number;
   y: number;
   /** Groot icoon op de kaart (zonder tekst herkenbaar). */
-  icon: string;
+  icon: ArtId;
 }
 
 export interface AreaMap {
@@ -15,8 +17,8 @@ export interface AreaMap {
   trail: string;
   /** SVG-pad van de rivier. */
   river: string;
-  /** Losse versiering: [emoji, x, y, grootte]. */
-  decor: readonly (readonly [string, number, number, number])[];
+  /** Losse versiering: [plaatje, x, y, grootte in % van de kaart]. */
+  decor: readonly (readonly [ArtId, number, number, number])[];
 }
 
 /*
@@ -27,21 +29,21 @@ export interface AreaMap {
  */
 export const GETALLENBOS_MAP: AreaMap = {
   nodes: {
-    voetstappen: { x: 22, y: 78, icon: 'paw' }, // eigen pootafdruk (🐾 toont er twee)
-    appelmand: { x: 76, y: 76, icon: '🧺' },
-    rivier: { x: 22, y: 36, icon: '🐸' },
-    kippenhok: { x: 76, y: 36, icon: '🐔' },
+    voetstappen: { x: 22, y: 78, icon: 'paw' },
+    appelmand: { x: 76, y: 76, icon: 'basket' },
+    rivier: { x: 22, y: 36, icon: 'frog' },
+    kippenhok: { x: 76, y: 36, icon: 'hen' },
   },
   trail: 'M 6 98 C 10 90, 14 84, 22 78 C 40 70, 58 84, 76 76 C 92 68, 44 58, 22 36 C 40 26, 58 46, 76 36',
   // Hoog op de kaart, zodat de kikker en het kippenhok er net onder passen.
   river: 'M -5 6 C 20 -4, 40 16, 60 4 S 90 -2, 105 8 L 105 16 C 88 10, 72 18, 58 14 S 22 10, -5 18 Z',
   decor: [
-    ['🌲', 6, 58, 8],
-    ['🌳', 94, 56, 8],
-    ['🌲', 50, 94, 7],
-    ['🍄', 36, 94, 5],
-    ['🌼', 62, 56, 4],
-    ['🌳', 94, 96, 7],
-    ['🪨', 50, 26, 5],
+    ['pine', 6, 58, 8],
+    ['tree-leafy', 94, 56, 8],
+    ['pine', 50, 94, 7],
+    ['mushroom', 36, 94, 5],
+    ['flower', 62, 56, 4],
+    ['tree-leafy', 94, 96, 7],
+    ['stone', 50, 26, 5],
   ],
 };

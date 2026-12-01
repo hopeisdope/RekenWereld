@@ -1,3 +1,4 @@
+import { markRight } from '../art';
 import { el } from '../dom';
 import type { Interaction, InteractionContext, InteractionView } from './types';
 
@@ -36,10 +37,13 @@ export function choiceInteraction(ctx: InteractionContext, opts: ChoiceOptions =
     el: row,
     update(v) {
       view = v;
+      // Bij een hint krijgen keuzes met voorwerpen (vergelijken) getallen erbij. Eerst de inhoud
+      // vervangen, dán het vinkje zetten: anders veegt replaceChildren het vinkje weer weg.
+      if (opts.label) for (const [value, button] of buttons) button.replaceChildren(label(value));
       for (const [value, button] of buttons) {
         const isWrong = v.wrong.includes(value);
         button.classList.toggle('wrong', isWrong);
-        button.classList.toggle('right', v.solved && value === exercise.answer);
+        markRight(button, v.solved && value === exercise.answer);
         button.disabled = isWrong || v.solved;
         if (isWrong && value === v.lastWrong) {
           button.classList.remove('shake');
@@ -47,8 +51,6 @@ export function choiceInteraction(ctx: InteractionContext, opts: ChoiceOptions =
           button.classList.add('shake');
         }
       }
-      // Bij een hint krijgen keuzes met voorwerpen (vergelijken) getallen erbij.
-      if (opts.label) for (const [value, button] of buttons) button.replaceChildren(label(value));
     },
     hintTarget() {
       return view.solved ? null : (buttons.get(exercise.answer) ?? null);

@@ -1,7 +1,8 @@
 import { freeSlots, place, placementFor, takeBack, type Placement } from '../../state/placement';
 import { el } from '../dom';
 import { flyFrom, reducedMotion } from '../motion';
-import { THEME_EMOJI, thing } from '../visuals';
+import { art } from '../art';
+import { THEME_ART } from '../visuals';
 import type { Interaction, InteractionContext, InteractionView } from './types';
 
 /** Zo ver moet een vinger bewegen voordat het slepen is (anders is het een tik). */
@@ -17,7 +18,8 @@ export function dragInteraction(ctx: InteractionContext): Interaction {
   const { exercise, theme } = ctx.task;
   const op = exercise.operation === 'makeTen' ? 'makeTen' : 'build';
   const answer = exercise.answer;
-  const [fixedEmoji, itemEmoji] = theme === 'apples' ? ['🍎', '🍏'] : [THEME_EMOJI[theme][0], THEME_EMOJI[theme][0]];
+  // Appels: de vaste zijn rood, de gesleepte groen (zelfde kleuren als bij optellen).
+  const [fixedArt, itemArt] = theme === 'apples' ? THEME_ART.apples : [THEME_ART[theme][0], THEME_ART[theme][0]];
   let state: Placement = placementFor(op, exercise.operands);
   let view: InteractionView = { wrong: [], solved: false, showHint: false, step: 0 };
   let suppressClick = false;
@@ -31,11 +33,11 @@ export function dragInteraction(ctx: InteractionContext): Interaction {
     zone.append(slot);
   }
   const tray = el('div', { class: 'tray', 'aria-label': 'Voorraad' });
-  const confirm = el('button', { type: 'button', class: 'hop-button confirm', 'aria-label': 'Klaar' }, '✔');
+  const confirm = el('button', { type: 'button', class: 'hop-button confirm', 'aria-label': 'Klaar' }, art('check'));
   confirm.addEventListener('click', submit);
 
   function makeItem(): HTMLButtonElement {
-    const item = el('button', { type: 'button', class: 'drag-item', 'aria-label': 'Voorwerp' }, thing(itemEmoji));
+    const item = el('button', { type: 'button', class: 'drag-item', 'aria-label': 'Voorwerp' }, art(itemArt));
     item.addEventListener('click', () => {
       if (suppressClick) {
         suppressClick = false;
@@ -120,7 +122,7 @@ export function dragInteraction(ctx: InteractionContext): Interaction {
     };
     const move = (ev: PointerEvent) => {
       if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > DRAG_THRESHOLD) {
-        ghost = el('span', { class: 'drag-ghost', 'aria-hidden': 'true' }, thing(itemEmoji));
+        ghost = el('span', { class: 'drag-ghost', 'aria-hidden': 'true' }, art(itemArt));
         document.body.append(ghost);
         item.classList.add('lifted');
       }
@@ -191,7 +193,7 @@ export function dragInteraction(ctx: InteractionContext): Interaction {
       // Hint: tel mee met getallen; bij aanvullen tellen de lege/gelegde vakjes vanaf 1.
       const n = op === 'makeTen' ? i - state.fixed + 1 : i + 1;
       const number = view.showHint && !isFixed && (op === 'makeTen' || isPlaced) ? el('span', { class: 'slot-number' }, String(n)) : null;
-      slot.replaceChildren(isFixed ? thing(fixedEmoji) : isPlaced ? thing(itemEmoji) : '', ...(number ? [number] : []));
+      slot.replaceChildren(isFixed ? art(fixedArt) : isPlaced ? art(itemArt) : '', ...(number ? [number] : []));
     });
     zone.classList.toggle('solved', view.solved);
     confirm.disabled = view.solved || state.placed === 0;

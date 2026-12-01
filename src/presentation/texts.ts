@@ -10,8 +10,6 @@ export function numberWord(n: number): string {
   return WORDS[n] ?? String(n);
 }
 
-export const MASCOT = { emoji: '🦉', name: 'Uil Ollie' };
-
 /** Voorwerp per thema, voor teksten. */
 const THING: Record<Task['theme'], [string, string]> = {
   paws: ['voetstap', 'voetstappen'],

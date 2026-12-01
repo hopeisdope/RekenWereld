@@ -60,6 +60,9 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
 - Vindt het kind per ongeluk de ouderpoort (👪)? Is het oudergedeelte voor jou duidelijk?
 
 ## Let op
+- Plaatjes: altijd via `art(id)` (`presentation/art.ts`), namen in `missions/art.ts`. Een bestand
+  `src/assets/art/<id>.webp|svg` vervangt vanzelf de emoji-fallback. Werkwijze: `PLAN_ART.md`,
+  prompts: `art/PROMPTS.md`, aanleveren in Dropbox `/RekenWereld-art/inbox`.
 - Kaart: nieuwe of verplaatste missie → `node e2e/map.cjs` (overlap van missies, uil en hand).
 - Elk plan en elke commit eerst langs de subagent `reviewer` (`.claude/agents/reviewer.md`);
   commitbericht krijgt `Reviewed-by: reviewer-agent`, anders weigert de commit-msg-hook.

@@ -1,3 +1,4 @@
+import { art, markRight } from '../art';
 import { el } from '../dom';
 import { motionDelay } from '../motion';
 import type { Interaction, InteractionContext, InteractionView } from './types';
@@ -45,13 +46,13 @@ export function numberLineInteraction(ctx: InteractionContext): Interaction {
     stoneEls.set(n, stone);
     stones.append(stone);
   }
-  const frog = el('span', { class: 'frog', 'aria-hidden': 'true' }, '🐸');
+  const frog = el('span', { class: 'frog', 'aria-hidden': 'true' }, art('frog'));
   const arcs = el('div', { class: 'arcs', 'aria-hidden': 'true' });
   const river = el('div', { class: `river ${count > 11 ? 'long' : ''}` }, arcs, stones, frog);
 
-  const back = el('button', { type: 'button', class: 'hop-button back', 'aria-label': 'Terug springen' }, '⬅️');
-  const confirm = el('button', { type: 'button', class: 'hop-button confirm', 'aria-label': 'Klaar' }, '✔');
-  const forward = el('button', { type: 'button', class: 'hop-button forward', 'aria-label': 'Vooruit springen' }, '➡️');
+  const back = el('button', { type: 'button', class: 'hop-button back', 'aria-label': 'Terug springen' }, art('arrow-left'));
+  const confirm = el('button', { type: 'button', class: 'hop-button confirm', 'aria-label': 'Klaar' }, art('check'));
+  const forward = el('button', { type: 'button', class: 'hop-button forward', 'aria-label': 'Vooruit springen' }, art('arrow-right'));
   back.addEventListener('click', () => hop(-1));
   forward.addEventListener('click', () => hop(1));
   confirm.addEventListener('click', submit);
@@ -134,7 +135,7 @@ export function numberLineInteraction(ctx: InteractionContext): Interaction {
     for (const [n, stone] of stoneEls) {
       stone.classList.toggle('path', hintPath.has(n));
       stone.classList.toggle('here', n === pos());
-      stone.classList.toggle('right', view.solved && n === answer);
+      markRight(stone, view.solved && n === answer);
       stone.disabled = view.solved;
     }
     back.disabled = view.solved || pos() <= line.min;

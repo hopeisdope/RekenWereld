@@ -18,6 +18,7 @@ import { speak, stopSpeaking } from '../speech';
 import { DEMO_TRY, DEMO_WATCH, hintText, praise, promptText, retry } from '../texts';
 import { compareLabel, visual } from '../visuals';
 import type { Screen } from './types';
+import { art } from '../art';
 
 /** Na een goed antwoord even vieren, dan automatisch door. */
 const CELEBRATE_MS = 1400;
@@ -91,9 +92,9 @@ export function missionScreen(mission: Mission, round: number, rng: () => number
   // ---------- Vaste opbouw ----------
 
   const progressDots = el('div', { class: 'dots', 'aria-hidden': 'true' });
-  const helpButton = bigButton('❓', () => mode === 'task' && session.phase === 'asking' && startDemo(demoNeededKey(currentTask(session))), 'icon-button help');
+  const helpButton = bigButton(art('help'), () => mode === 'task' && session.phase === 'asking' && startDemo(demoNeededKey(currentTask(session))), 'icon-button help');
   helpButton.setAttribute('aria-label', 'Voordoen');
-  const home = bigButton('🏠', quit, 'icon-button');
+  const home = bigButton(art('home'), quit, 'icon-button');
   home.setAttribute('aria-label', 'Stoppen');
 
   const mascot = owlSvg('idle', 'mission-owl');
@@ -108,7 +109,7 @@ export function missionScreen(mission: Mission, round: number, rng: () => number
   const root = el(
     'main',
     { class: `screen mission mission-${mission.id}` },
-    el('header', { class: 'topbar' }, home, progressDots, el('span', { class: 'topbar-right' }, helpButton, bigButton('🔊', () => speak(spokenText()), 'icon-button'))),
+    el('header', { class: 'topbar' }, home, progressDots, el('span', { class: 'topbar-right' }, helpButton, bigButton(art('speaker-on'), () => speak(spokenText()), 'icon-button'))),
     body,
   );
 
@@ -325,18 +326,18 @@ export function missionScreen(mission: Mission, round: number, rng: () => number
     helpButton.disabled = mode !== 'task';
 
     setPose(mascot, solved ? 'happy' : s.feedback === 'tryAgain' ? 'think' : mode === 'demo-watch' ? 'point' : 'idle');
-    badge.textContent = mode === 'demo-watch' ? '👀' : mode === 'demo-try' ? '🙋' : '';
+    badge.replaceChildren(...(mode === 'demo-watch' ? [art('eyes')] : mode === 'demo-try' ? [art('raised-hand')] : []));
     caption.replaceChildren(
       el('p', { class: 'prompt' }, promptText(task)),
       ...(feedbackLine ? [el('p', { class: s.feedback === 'correct' ? 'feedback good' : 'feedback retry' }, feedbackLine)] : []),
-      ...(s.showHint && !solved ? [el('p', { class: 'hint' }, `💡 ${hintText(task)}`)] : []),
+      ...(s.showHint && !solved ? [el('p', { class: 'hint' }, art('bulb'), ` ${hintText(task)}`)] : []),
     );
     body.className = `card mission-card-body mode-${mode} prompt-${task.prompt} interaction-${task.interaction} ${solved ? 'solved' : 'awaiting'}`;
     visualBox.replaceChildren(visual(task, s.showHint));
     interaction!.update({ wrong: s.wrong, lastWrong, solved, showHint: s.showHint, step: s.step });
 
     celebrate.replaceChildren();
-    if (solved) for (let i = 0; i < 6; i++) celebrate.append(el('span', { class: `spark s${i}` }, i % 2 ? '✨' : '⭐'));
+    if (solved) for (let i = 0; i < 6; i++) celebrate.append(el('span', { class: `spark s${i}` }, art(i % 2 ? 'sparkle' : 'star')));
     updateHand();
   }
 

@@ -9,6 +9,7 @@ import { parseResume, type ResumePoint } from '../state/resume';
 import { DEFAULT_SETTINGS, markDemoSeen, parseSettings, setLevelOverride, setTable, type DemoKey, type Settings } from '../state/settings';
 import { newlyUnlocked, toWorld } from '../state/world';
 import { SCHEMA_VERSION, type Storage } from '../storage/storage';
+import { preloadArt } from './art';
 import { mapScreen } from './screens/map';
 import { missionScreen, type SoundKind } from './screens/mission';
 import { parentScreen } from './screens/parent';
@@ -195,5 +196,6 @@ export function startApp(
     );
   };
 
+  preloadArt();
   goStart();
 }

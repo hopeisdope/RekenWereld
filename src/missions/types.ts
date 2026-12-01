@@ -1,4 +1,5 @@
 import type { SkillId, SkillLevel } from '../math/skills';
+import type { ArtId } from './art';
 import type { Exercise } from '../math/types';
 
 /** Hoe het kind antwoordt. */
@@ -61,7 +62,7 @@ export interface TaskSpec {
 
 export interface Round {
   /** Verzamelobject (dier) dat het kind vindt na deze ronde. */
-  reward: string;
+  reward: ArtId;
   specs: readonly TaskSpec[];
 }
 
@@ -73,7 +74,6 @@ export interface Mission {
   title: string;
   /** Korte uitleg voor ouders; niet nodig voor het kind. */
   goal: string;
-  emoji: string;
   theme: Theme;
   rounds: readonly Round[];
 }
@@ -81,6 +81,7 @@ export interface Mission {
 export interface Area {
   id: string;
   name: string;
-  emoji: string;
+  /** Icoon naast de naam van het gebied. */
+  icon: ArtId;
   missionIds: readonly string[];
 }

@@ -1,3 +1,4 @@
+import { art } from '../art';
 import { bigButton, el } from '../dom';
 import { mascot } from '../mascot';
 import { portalButton } from '../portal';
@@ -11,9 +12,9 @@ import type { Screen } from './types';
  * het huisje naar de spelletjesportal.
  */
 export function startScreen(sound: boolean, onPlay: () => void, onToggleSound: () => boolean, onParents?: () => void, onPortal?: () => void): Screen {
-  const soundButton = bigButton(sound ? '🔊' : '🔇', () => {
+  const soundButton = bigButton(art(sound ? 'speaker-on' : 'speaker-off'), () => {
     const on = onToggleSound();
-    soundButton.textContent = on ? '🔊' : '🔇';
+    soundButton.replaceChildren(art(on ? 'speaker-on' : 'speaker-off'));
     soundButton.setAttribute('aria-pressed', String(on));
     if (on) speak(PLAY);
   }, 'icon-button small-corner');
@@ -21,7 +22,7 @@ export function startScreen(sound: boolean, onPlay: () => void, onToggleSound: (
   soundButton.setAttribute('aria-pressed', String(sound));
 
   // Toegang voor ouders: klein, in de andere hoek, achter een poort (zie parentGate).
-  const parents = onParents ? bigButton('👪', onParents, 'icon-button small-corner left parent-entry') : null;
+  const parents = onParents ? bigButton(art('parents'), onParents, 'icon-button small-corner left parent-entry') : null;
   parents?.setAttribute('aria-label', 'Voor ouders');
 
   // Huisje naar de spelletjesportal: zelfde plek en uiterlijk als op de wereldkaart.
@@ -43,7 +44,7 @@ export function startScreen(sound: boolean, onPlay: () => void, onToggleSound: (
         'div',
         { class: 'play-row' },
         mascot('point', 'start-owl'),
-        el('span', { class: 'point-right', 'aria-hidden': 'true' }, '👉'),
+        el('span', { class: 'point-right', 'aria-hidden': 'true' }, art('hand-right')),
         play,
       ),
     ),

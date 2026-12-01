@@ -1,36 +1,16 @@
 import type { Task } from '../missions/types';
+import type { ArtId } from '../missions/art';
+import { art } from './art';
 import { el } from './dom';
-
-/** Eén pootafdruk. Het emoji 🐾 toont er twee, waardoor kinderen dubbel tellen. */
-export const PAW = 'paw';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-export function pawSvg(): SVGSVGElement {
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 40 40');
-  svg.setAttribute('class', 'paw-svg');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML =
-    '<ellipse cx="20" cy="27" rx="9.5" ry="8"/>' +
-    '<ellipse cx="9" cy="16" rx="4" ry="5" transform="rotate(-20 9 16)"/>' +
-    '<ellipse cx="16" cy="9" rx="4" ry="5.2" transform="rotate(-6 16 9)"/>' +
-    '<ellipse cx="24" cy="9" rx="4" ry="5.2" transform="rotate(6 24 9)"/>' +
-    '<ellipse cx="31" cy="16" rx="4" ry="5" transform="rotate(20 31 16)"/>';
-  return svg;
-}
-
-/** Inhoud van één voorwerp: een emoji, of de eigen pootafdruk. */
-export function thing(token: string): Node | string {
-  return token === PAW ? pawSvg() : token;
-}
-
-/** Voorwerp per thema. */
-export const THEME_EMOJI: Record<Task['theme'], [string, string]> = {
-  paws: [PAW, PAW],
-  apples: ['🍎', '🍏'],
-  frog: ['🪨', '🪨'],
-  eggs: ['🥚', '🥚'],
+/** Voorwerp per thema: [eerste getal, tweede getal] (bij optellen rood en groen). */
+export const THEME_ART: Record<Task['theme'], [ArtId, ArtId]> = {
+  paws: ['paw', 'paw'],
+  apples: ['apple-red', 'apple-green'],
+  frog: ['stone', 'stone'],
+  eggs: ['egg', 'egg'],
 };
 
 /** Leeg nestje (SVG); de eieren liggen erin als losse plaatjes (één ei per plaatje). */
@@ -47,9 +27,9 @@ export function nestSvg(): SVGSVGElement {
 }
 
 /** `n` eieren in rijen van hooguit 5, zodat 10 nog in een nestje past. */
-function eggs(emoji: string, n: number): HTMLElement {
+function eggs(id: ArtId, n: number): HTMLElement {
   const wrap = el('span', { class: `nest-eggs size-${n > 5 ? 'big' : n > 2 ? 'mid' : 'small'}`, 'aria-hidden': 'true' });
-  for (let i = 0; i < n; i++) wrap.append(el('span', { class: 'egg' }, thing(emoji)));
+  for (let i = 0; i < n; i++) wrap.append(el('span', { class: 'egg' }, art(id)));
   return wrap;
 }
 
@@ -57,11 +37,11 @@ function eggs(emoji: string, n: number): HTMLElement {
  * `groups` nestjes met elk `size` eieren. Hint: onder elk nestje het lopende
  * totaal (2, 4, 6 …), zodat het kind de sprongen ziet in plaats van één voor één te tellen.
  */
-export function nests(emoji: string, groups: number, size: number, totals: boolean): HTMLElement {
+export function nests(id: ArtId, groups: number, size: number, totals: boolean): HTMLElement {
   const row = el('div', { class: `nests${groups > 5 ? ' two-rows' : ''}`, 'aria-label': `${groups} groepjes van ${size}` });
   for (let i = 0; i < groups; i++) {
     row.append(
-      el('span', { class: 'nest' }, eggs(emoji, size), nestSvg(), totals ? el('span', { class: 'nest-total' }, String((i + 1) * size)) : null),
+      el('span', { class: 'nest' }, eggs(id, size), nestSvg(), totals ? el('span', { class: 'nest-total' }, String((i + 1) * size)) : null),
     );
   }
   return row;
@@ -72,7 +52,7 @@ export function nests(emoji: string, groups: number, size: number, totals: boole
  * rekenrek). `numberFrom` zet getallen onder de plaatjes (hint);
  * `fadeFrom` maakt de plaatjes vanaf die index vaag (weggegeten/verstopt).
  */
-export function items(emoji: string, n: number, numberFrom: number | null, extraClass = '', fadeFrom = Infinity): HTMLElement {
+export function items(id: ArtId, n: number, numberFrom: number | null, extraClass = '', fadeFrom = Infinity): HTMLElement {
   const wrap = el('div', { class: `items ${extraClass}`, 'aria-label': `${n}` });
   let row: HTMLElement | null = null;
   let group: HTMLElement | null = null;
@@ -90,7 +70,7 @@ export function items(emoji: string, n: number, numberFrom: number | null, extra
       el(
         'span',
         { class: faded ? 'item gone' : 'item', 'aria-hidden': 'true' },
-        thing(emoji),
+        art(id),
         numberFrom !== null && !faded ? el('span', { class: 'item-number' }, String(numberFrom + i)) : null,
       ),
     );
@@ -99,11 +79,11 @@ export function items(emoji: string, n: number, numberFrom: number | null, extra
 }
 
 /** Tienveld (2 × 5): `filled` gevuld, de rest leeg; bij hint krijgen lege vakjes nummers. */
-export function tenFrame(filled: number, emoji: string, hint: boolean): HTMLElement {
+export function tenFrame(filled: number, id: ArtId, hint: boolean): HTMLElement {
   const frame = el('div', { class: 'ten-frame', 'aria-label': `${filled} van de 10` });
   for (let i = 0; i < 10; i++) {
     const full = i < filled;
-    frame.append(el('span', { class: full ? 'cell full' : 'cell empty' }, full ? thing(emoji) : hint ? String(i - filled + 1) : ''));
+    frame.append(el('span', { class: full ? 'cell full' : 'cell empty' }, full ? art(id) : hint ? String(i - filled + 1) : ''));
   }
   return frame;
 }
@@ -111,7 +91,7 @@ export function tenFrame(filled: number, emoji: string, hint: boolean): HTMLElem
 /** Wat er boven de antwoorden te zien is. Begrijpelijk zonder te lezen. */
 export function visual(task: Task, hint: boolean): HTMLElement {
   const [a, b] = task.exercise.operands;
-  const [one, two] = THEME_EMOJI[task.theme];
+  const [one, two] = THEME_ART[task.theme];
   const concrete = task.support === 'concrete' || hint;
   switch (task.prompt) {
     case 'count':
@@ -122,10 +102,10 @@ export function visual(task: Task, hint: boolean): HTMLElement {
         'div',
         { class: 'match-scene' },
         el('div', { class: 'sign', 'aria-label': `Getal ${a}` }, String(a)),
-        hint && task.prompt === 'recognize' ? items('🔵', a, null, 'dots') : null,
+        hint && task.prompt === 'recognize' ? items('dot', a, null, 'dots') : null,
       );
     case 'compare':
-      return el('div', { class: 'compare-hint', 'aria-hidden': 'true' }, '⚖️');
+      return el('div', { class: 'compare-hint', 'aria-hidden': 'true' }, art('scale'));
     case 'order':
       return el('div', { class: 'order-hint', 'aria-hidden': 'true' });
     case 'missing': {
@@ -137,7 +117,7 @@ export function visual(task: Task, hint: boolean): HTMLElement {
           el(
             'span',
             { class: i === gap ? 'path-tile gap' : 'path-tile' },
-            concrete && task.theme === 'paws' ? el('span', { class: 'tile-paw', 'aria-hidden': 'true' }, pawSvg()) : null,
+            concrete && task.theme === 'paws' ? el('span', { class: 'tile-paw', 'aria-hidden': 'true' }, art('paw')) : null,
             el('span', { class: 'tile-number' }, i === gap ? '?' : String(start + i)),
           ),
         );
@@ -213,7 +193,7 @@ export function visual(task: Task, hint: boolean): HTMLElement {
         el(
           'div',
           { class: `jump-card ${forward ? 'forward' : 'back'}`, 'aria-label': `${b} ${forward ? 'vooruit' : 'terug'}` },
-          el('span', { class: 'arrow' }, forward ? '➡️' : '⬅️'),
+          el('span', { class: 'arrow' }, art(forward ? 'arrow-right' : 'arrow-left')),
           hops,
           el('span', { class: 'jump-count' }, String(b)),
         ),
@@ -225,7 +205,7 @@ export function visual(task: Task, hint: boolean): HTMLElement {
 
 /** Inhoud van een vergelijk-knop: een groepje voorwerpen (concreet) of het getal (abstract). */
 export function compareLabel(task: Task, hint: boolean) {
-  const [one] = THEME_EMOJI[task.theme];
+  const [one] = THEME_ART[task.theme];
   return (value: number): Node | string =>
     task.support === 'concrete' || hint ? el('span', { class: 'group-choice' }, items(one, value, hint ? 1 : null, 'small'), task.support === 'abstract' ? el('span', { class: 'group-number' }, String(value)) : null) : String(value);
 }
