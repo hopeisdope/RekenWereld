@@ -38,6 +38,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Klaar
 
+- [x] Zuiniger reviewen: reviewer op Sonnet, één review per fase vóór de push naar `main` i.p.v.
+  per commit, pre-push-hook bewaakt `main`, afspraken over korte sessies en schermafdrukken (CLAUDE.md)
 - [x] Kaart minder krap: vier missies als Z-pad, uil verder naast de missie, hand links van het
   badge; `e2e/map.cjs` controleert overlap op iPad/iPad mini staand en liggend (2026-11-30)
 - [x] Reviewer-agent (`.claude/agents/reviewer.md`): elk plan en elke commit eerst goedgekeurd;
