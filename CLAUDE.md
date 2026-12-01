@@ -35,7 +35,7 @@ npm run check                # lint + typecheck + tests + build, zoals CI
   (`.githooks/pre-push`) weigert een push naar `main` waarvan de laatste commit geen
   `Reviewed-by: reviewer-agent` heeft.
 - Tussentijds veiligstellen (cloud-sessie kan verdwijnen) zonder te publiceren:
-  `git push origin HEAD:wip` (de deploy draait alleen op `main`).
+  `git push origin HEAD:wip` (de deploy draait alleen bij een push naar `main`).
 
 ## Review (verplicht, per fase)
 - De reviewer-agent (`.claude/agents/reviewer.md`, subagent `reviewer`, draait op Sonnet) keurt
