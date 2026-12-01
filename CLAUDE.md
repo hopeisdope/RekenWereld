@@ -29,23 +29,39 @@ npm run check                # lint + typecheck + tests + build, zoals CI
 ```
 
 ## Git
-- Na elke commit direct naar `main` pushen (`git push origin main`). Werk op `main`;
-  geen feature-branches tenzij daar expliciet om gevraagd wordt.
-- Elke push naar `main` publiceert naar GitHub Pages: draai vooraf `npm run check`.
+- Werk op `main`; geen feature-branches tenzij daar expliciet om gevraagd wordt.
+- Commit lokaal per stap. Push naar `main` pas na de review van de fase (elke push naar `main`
+  publiceert naar GitHub Pages); draai vooraf `npm run check` en de e2e. De pre-push-hook
+  (`.githooks/pre-push`) weigert een push naar `main` waarvan de laatste commit geen
+  `Reviewed-by: reviewer-agent` heeft.
+- Tussentijds veiligstellen (cloud-sessie kan verdwijnen) zonder te publiceren:
+  `git push origin HEAD:wip` (de deploy draait alleen bij een push naar `main`).
 
-## Review (verplicht)
-- De reviewer-agent (`.claude/agents/reviewer.md`, subagent `reviewer`) keurt **elk plan** en
-  **elke commit** goed voordat er gebouwd, gecommit of gepusht wordt.
+## Review (verplicht, per fase)
+- De reviewer-agent (`.claude/agents/reviewer.md`, subagent `reviewer`, draait op Sonnet) keurt
+  **elk plan** en **elke fase** goed: één review vlak voor de push naar `main`, over alles wat nog
+  niet op `origin/main` staat. Niet per commit.
 - Plan: na het schrijven van een plan (`PLAN_*.md` of een plan in de chat) eerst de reviewer;
   bevindingen verwerken; pas bouwen na `OORDEEL: GOEDGEKEURD`.
-- Commit: eerst `git add`, `npm run check` en (bij wijzigingen in `src/`, `e2e/`, `public/`,
-  `index.html`, `vite.config.ts` of afhankelijkheden in `package.json`) de e2e-tests. Dan de reviewer, met het geplande commitbericht en de
-  e2e-uitkomsten. Bij `AFGEKEURD`: oplossen en opnieuw laten reviewen.
-- Na goedkeuring een trailer in het commitbericht: `Reviewed-by: reviewer-agent`. De
-  commit-msg-hook (`.githooks/commit-msg`) weigert commits zonder die regel, behalve merges,
-  reverts en `fixup!`/`squash!`/`amend!`-commits. De hook werkt alleen als hij aan staat:
-  `git config core.hooksPath .githooks` (per clone, ook in een nieuwe cloud-sessie).
+- Fase: eerst `npm run check` en (bij wijzigingen in `src/`, `e2e/`, `public/`, `index.html`,
+  `vite.config.ts` of afhankelijkheden in `package.json`) de e2e-tests. Dan de reviewer, met het
+  bericht van de afsluitende commit en de e2e-uitkomsten.
+- `AFGEKEURD`: de blokkerende punten oplossen, daarna een herreview van alleen die punten.
+  Belangrijke en kleine punten die klein en duidelijk zijn, lost de hoofdagent op zonder nieuwe
+  ronde en noemt ze in het commitbericht.
+- De afsluitende commit krijgt de trailer `Reviewed-by: reviewer-agent`.
+- Hooks aanzetten per clone (ook in een nieuwe cloud-sessie): `git config core.hooksPath .githooks`.
+  `commit-msg` bewaakt de boekhouding, `pre-push` de review vóór `main`.
 - De reviewer wijzigt zelf niets; de hoofdagent past de oplossingen toe.
+
+## Zuinig werken (tokens)
+- Korte sessies: na een afgeronde fase `HANDOFF.md` bijwerken en in een nieuwe sessie verder,
+  in plaats van één steeds langer gesprek.
+- Gericht lezen (`grep`, regelbereik) in plaats van hele bestanden of mappen; van lange
+  uitvoer (tests, build) alleen de staart of de fouten tonen.
+- Schermafdrukken alleen bekijken bij opmaakwijzigingen, hooguit 1–2 per wijziging; verder de
+  e2e-uitkomsten (tekst) gebruiken.
+- Geen subagents voor wat de hoofdagent zelf snel kan; de reviewer is de uitzondering.
 
 ## Conventies
 - Code-identifiers in het Engels; teksten voor het kind, comments en documentatie in het Nederlands.
