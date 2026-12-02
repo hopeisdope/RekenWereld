@@ -11,8 +11,9 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 
 ## Volgende
 
-- [ ] Grafiek vervangen (emoji → eigen illustraties): plan `PLAN_ART.md`. Batch 0 (fundament) klaar;
-  wacht op batch 1 van de ouder (stijlblad, appel, vos in Dropbox `/RekenWereld-art/inbox`)
+- [ ] Grafiek vervangen: batch 0 live, batch 1 goedgekeurd (stijlblad, appel, vos). Volgende sessie:
+  verwerkscript (met `scripts/artcheck.py`), SVG's ei/stip/poot/nest, appels inbouwen zodra batch 2
+  (Dropbox `batch-2.md`) binnen is. Zie `PLAN_ART.md` "Stand"
 - [ ] Open punten uit BRUIKBAARHEID.md: sleep-voorwerpen/vakjes < 88 px (uitzondering vastleggen of
   indeling aanpassen), smalle stenen op de getallenlijn tot 20, lege vergelijk-knop bij 0
 - [ ] `e2e/nonreading.cjs` faalt soms bij ordenen in ronde 3 ("antwoord 1,2,3 niet goed"), slaagt bij

@@ -88,6 +88,18 @@ ouder (één voorwerp, transparant, niets afgesneden, geen tekst).
 Tips bovenaan: één chat per batch, eerst het stijlblad uploaden, één afbeelding per prompt
 (geen rasters), bij twijfel opnieuw genereren, en downloaden als PNG.
 
+## Stand (2026-12-02)
+
+- **Batch 0** (fundament) staat op `main`.
+- **Batch 1** goedgekeurd door de ouder: `art/stijlblad.webp` is de stijlreferentie; de rode
+  appel en de vos (tweede poging) halen de controle. Eerste poging afgekeurd: aquarel/glans en
+  geschilderd schaakbord. Ingebouwd wordt pas per groep (batch 2: appels; batch 4: dieren).
+- **Dropbox** `/RekenWereld-art/`: `PROMPTS-voor-ChatGPT.md` (algemene regels, door ChatGPT te
+  lezen), `batch-N.md` (opdracht per batch), `terugkoppeling-batch-N.md` (wat opnieuw moet),
+  `inbox/` (de PNG's). Een bestaand bestand kan Claude niet overschrijven; vervangen = eerst
+  verwijderen (met toestemming van de ouder).
+- **Batch 2** staat klaar in Dropbox (`batch-2.md`): groene appel, steen, weegschaal.
+
 ## Aanleveren
 
 **Route: Dropbox**, map `/RekenWereld-art/inbox` (gemaakt na toestemming van de ouder). De
@@ -118,9 +130,13 @@ originelen voorgoed in de publieke geschiedenis.
 - Script `scripts/art.mjs` met `sharp` als devDependency (prebuilt, geen netwerk tijdens het
   draaien). Het staat los van `npm run check` en CI: het draait alleen als er beelden
   binnenkomen. Wat het doet:
-  - **controleert transparantie**: er moet een alfakanaal zijn, de randpixels moeten alfa 0
-    hebben en ≥ 25% van het beeld moet volledig transparant zijn. Een geschilderd
-    schaakbordpatroon wordt geweigerd met een duidelijke melding (geen automatisch wegknippen);
+  - **controleert transparantie** (bewezen versie: `scripts/artcheck.py`): er moet een
+    alfakanaal zijn, de randpixels moeten alfa 0 hebben en ≥ 25% van het beeld moet volledig
+    transparant zijn. Een **geschilderd schaakbordpatroon** wordt geweigerd, **ook in ingesloten
+    gaatjes** (batch 1: tussen steel en blad van de appel): per rij gezocht naar herhaaldelijk
+    afwisselende blokjes (4–40 px) van wit, lichtgrijs en transparant; een wit of grijs onderwerp
+    (schaap, steen) geeft geen vals alarm. Geen automatisch wegknippen. De controle blijft in
+    Python (`artcheck.py`, Pillow + numpy); het verwerkscript roept hem aan vóór het verkleinen;
   - snijdt bij tot de inhoud, maakt het vierkant met 6% marge, verkleint naar 256 px (512 px
     voor kaart en eindscherm) en schrijft WebP naar `src/assets/art/`.
 - **Budget**: per bestand ≤ 40 KB, alles samen ≤ 1,5 MB. Een unit-test zonder extra

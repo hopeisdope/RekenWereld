@@ -1,7 +1,9 @@
 # Prompts voor ChatGPT — RekenWereld-illustraties
 
-Werkwijze en achtergrond: `PLAN_ART.md`. Claude schrijft de prompts; jij maakt de beelden in
-ChatGPT en zet ze in Dropbox; Claude haalt ze op, controleert, verkleint en bouwt ze in.
+Werkwijze en achtergrond: `PLAN_ART.md` (zie daar ook "Stand"). De versies die ChatGPT zelf
+leest staan in Dropbox `/RekenWereld-art/` (`PROMPTS-voor-ChatGPT.md`, `batch-N.md`,
+`terugkoppeling-batch-N.md`); dit bestand is de bron. Claude schrijft de prompts; jij maakt de
+beelden in ChatGPT en zet ze in Dropbox; Claude haalt ze op, controleert, verkleint en bouwt ze in.
 
 ## Zo werk je
 
@@ -64,4 +66,21 @@ Controle: hele vos · transparant · vriendelijk, niet eng · past bij de appel
 
 **Na batch 1:** Claude haalt de drie bestanden op, controleert of de transparantie Dropbox
 heeft overleefd (de proef uit `PLAN_ART.md`), en laat je de appel en de vos in de app zien
-naast de huidige emoji. Daarna kies je definitief en volgt batch 2.
+naast de huidige emoji. Daarna kies je definitief en volgt batch 2. *(Uitgevoerd, zie hieronder.)*
+
+**Uitkomst batch 1 (2026-12-02):** stijlblad goedgekeurd (`art/stijlblad.webp`). Appel en vos
+moesten opnieuw: eerst aquarel met glans en een geschilderd schaakbord (bij de appel in het gaatje
+tussen steel en blad); de tweede poging is vlak en echt transparant. Lessen, voortaan in elke
+prompt: "vlakke vectorstijl, geen aquarel, geen glanslicht" en "echt transparant, ook in
+ingesloten gaatjes; controleer op magenta".
+
+---
+
+## Batch 2 — telbare voorwerpen en hint
+
+Staat voor ChatGPT in Dropbox als `/RekenWereld-art/batch-2.md`:
+- `apple-green.png`: lichter geelgroen met **twee** blaadjes (kleurenblind-proof naast de rode).
+- `stone.png`: één ronde, platte grijze stapsteen, niet te donker.
+- `scale.png`: balansweegschaal, één kant lager, lege schaaltjes.
+
+Ei, stip, pootafdruk en nestje tekent Claude als SVG (besluit 1: kleinste telbare dingen).
