@@ -10,6 +10,7 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
   alleen in `presentation/app.ts` (`playStats`-parameter van `startApp`) en `main.ts`. Oudertekst,
   CLAUDE.md, README, IMPLEMENTATION_PLAN en `reviewer.md` vermelden de uitzondering. Unit:
   `tests/playStats.test.ts`; e2e: `e2e/playstats.cjs` (geen verzoek naar de webhook, geen buffer).
+  Fasereview goedgekeurd (2026-12-04); e2e alle acht scripts groen.
 - **Illustraties** (`PLAN_ART.md`, sectie "Stand"): batch 0 (namen + `art()` met emoji-fallback)
   staat live. Batch 1 goedgekeurd: `art/stijlblad.webp` is de stijl. Rode appel en vos staan in
   Dropbox `/RekenWereld-art/inbox/` en halen `scripts/artcheck.py`. Batch 2-opdracht voor ChatGPT
