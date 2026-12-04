@@ -9,6 +9,9 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 - [ ] Testen op fysieke iPad en iPad mini: checklist *Handmatige controles* in README.md
   (installatie vanaf Pages-URL, veilige randen, staand/liggend, slepen, koude offline start, update)
 
+- [ ] Na een paar dagen spelen in Home Assistant (dashboard "Kinderspellen") nakijken of de
+  speelstatistiek klopt (minuten per missie, rondes, gestopt)
+
 ## Volgende
 
 - [ ] Grafiek vervangen: batch 0 live, batch 1 goedgekeurd (stijlblad, appel, vos). Volgende sessie:

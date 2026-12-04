@@ -14,7 +14,7 @@ Architectuur, MVP en risico's: `IMPLEMENTATION_PLAN.md`.
 - TypeScript 5.9 (strict), Vite 8, Node 22 (`.nvmrc`)
 - HTML5 Canvas voor de wereld, HTML/CSS voor bediening
 - PWA via vite-plugin-pwa (Workbox `generateSW`)
-- Opslag: alleen `localStorage` op het apparaat, geen backend
+- Opslag: voortgang alleen in `localStorage` op het apparaat, geen backend; enige uitzondering: de speelstatistiek-beacon (`presentation/playStats.ts`) naar de eigen Home Assistant van de ouder, alleen vanaf de live site
 - Tests: Vitest
 - Hosting: GitHub Pages via `.github/workflows/deploy.yml` (push naar `main`)
 
@@ -95,7 +95,13 @@ npm run check                # lint + typecheck + tests + build, zoals CI
 - Adaptiviteit: alle drempels in `ADAPTIVE_RULES` (`state/mastery.ts`); regels puur en
   deterministisch, nooit niveau of "beheerst" op basis van één antwoord. Ouderinstelling gaat voor.
 - Oudergedeelte (`screens/parent.ts`) mag gewone tekst gebruiken; het kind heeft het nooit nodig.
-- Geen externe netwerkverzoeken (geen CDN, fonts, analytics).
+- Geen externe netwerkverzoeken (geen CDN, fonts, analytics). Enige uitzondering: `presentation/playStats.ts`
+  stuurt bij verbergen één `sendBeacon` met anonieme speeltijd per missie, sessies en de tellers
+  `ronde_klaar`/`gestopt` naar de Home Assistant van de ouder (Nabu Casa-webhook). Alleen op
+  `hopeisdope.github.io`, nooit onder `navigator.webdriver`; geen naam of ID (apparaat = schermmaat op
+  10 px). Zelfde module als in DozenDoolhof, Kleurenbus en LuMi2d. De webhook-URL is noodgedwongen
+  openbaar: bewust geaccepteerd risico, HA controleert spelnaam en begrenst waarden; bij misbruik
+  webhook roteren en de URL in alle spellen vervangen.
 - Publieke repo: geen persoonsgegevens van het kind in code, commits of issues.
 - Opslagschema wijzigen = `SCHEMA_VERSION` ophogen en migratie toevoegen in `src/storage/`.
 
@@ -103,5 +109,8 @@ npm run check                # lint + typecheck + tests + build, zoals CI
 - Lokaal: browser-devtools; service worker is in `npm run dev` uitgeschakeld, gebruik
   `npm run preview:pages` om PWA/offline te testen.
 - Opgeslagen voortgang: `localStorage.getItem('rekenwereld:v1')` in de console.
+- Speelstatistiek: buffer in `localStorage['rekenwereld:playstats']` (alleen op de live site; lokaal en in
+  tests doet de module niets). Ontvangst in HA: automation "Kinderspellen - Speelstatistiek ontvangen"
+  (traces), dashboard "Kinderspellen".
 - iPad: Safari Web Inspector via een Mac (Instellingen → Safari → Geavanceerd → Webinspector).
 - Deploy-fouten: tabblad Actions op GitHub.

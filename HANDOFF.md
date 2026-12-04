@@ -1,8 +1,15 @@
-# Handoff — 2026-12-02 (illustraties: batch 0 live, batch 1 goedgekeurd)
+# Handoff — 2026-12-04 (speelstatistiek live; illustraties: batch 1 goedgekeurd)
 
 Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEMENTATION_PLAN.md`.
 
 ## Stand
+- **Speelstatistiek** (losse fase, 2026-12-04): `src/presentation/playStats.ts` (zelfde module als in
+  DozenDoolhof, Kleurenbus en LuMi2d) telt actieve speeltijd per missie/scherm, sessies en de tellers
+  `ronde_klaar`/`gestopt`, en stuurt bij verbergen één `sendBeacon` naar de Home Assistant van de
+  ouder (Nabu Casa-webhook). Alleen op de live site en niet onder `navigator.webdriver`. Koppeling
+  alleen in `presentation/app.ts` (`playStats`-parameter van `startApp`) en `main.ts`. Oudertekst,
+  CLAUDE.md, README, IMPLEMENTATION_PLAN en `reviewer.md` vermelden de uitzondering. Unit:
+  `tests/playStats.test.ts`; e2e: `e2e/playstats.cjs` (geen verzoek naar de webhook, geen buffer).
 - **Illustraties** (`PLAN_ART.md`, sectie "Stand"): batch 0 (namen + `art()` met emoji-fallback)
   staat live. Batch 1 goedgekeurd: `art/stijlblad.webp` is de stijl. Rode appel en vos staan in
   Dropbox `/RekenWereld-art/inbox/` en halen `scripts/artcheck.py`. Batch 2-opdracht voor ChatGPT

@@ -1,4 +1,5 @@
 import type { SkillId } from '../math/skills';
+import { NO_PLAY_STATS, type PlayStatsApi } from './playStats';
 import { skillOf, type Adaptation } from '../missions/build';
 import { getallenbos, missions } from '../missions/getallenbos';
 import { GETALLENBOS_MAP } from '../missions/map';
@@ -27,6 +28,8 @@ export function startApp(
   storage: Storage,
   rng: () => number = Math.random,
   sound?: (kind: SoundKind) => void,
+  /** Speelstatistiek voor de ouder (tijd per missie, rondes); standaard doet hij niets. */
+  playStats: PlayStatsApi = NO_PLAY_STATS,
 ): void {
   // Elk deel wordt apart en defensief ingelezen: één kapot deel kost niet de rest.
   const saved = storage.load();
@@ -88,14 +91,18 @@ export function startApp(
   /** Naar de spelletjesportal: eerst alles bewaren, dan pas de pagina verlaten. */
   const leaveToPortal = () => {
     save();
+    playStats.flush();
     current?.destroy?.();
     goToPortal();
   };
 
-  const goStart = () =>
+  const goStart = () => {
+    playStats.setPart('start');
     show(startScreen(settings.sound, () => goSelect(), toggleSound, () => openParentGate(ui, Math.random, goParents), leaveToPortal));
+  };
 
   const goParents = () => {
+    playStats.setPart('ouder');
     const report = parentReport(stats, settings.levelOverrides, progress, allMissions);
     show(
       parentScreen(report, storage.status(), settings.sound, { voices: dutchVoices(), selected: settings.voiceURI, rate: settings.speechRate }, {
@@ -131,13 +138,15 @@ export function startApp(
     );
   };
 
-  const goSelect = (justUnlocked: readonly string[] = []) => show(
-      mapScreen(progress, resume, justUnlocked, goMission, goStart, leaveToPortal),
-    );
+  const goSelect = (justUnlocked: readonly string[] = []) => {
+    playStats.setPart('kaart');
+    show(mapScreen(progress, resume, justUnlocked, goMission, goStart, leaveToPortal));
+  };
 
   /** Missie openen: een onderbroken ronde gaat verder waar hij was, anders de volgende ronde. */
   const goMission = (id: string, replayRound?: number) => {
     const mission = missions[id];
+    playStats.setPart(id);
     const resumeHere = replayRound === undefined && resume?.missionId === id && resume.round < mission.rounds.length ? resume : undefined;
     const round = replayRound ?? resumeHere?.round ?? nextRound(progress, id, mission.rounds.length);
     /** Voortgang van vóór deze ronde (voor nieuwe ster, nieuw dier en ontgrendelen). */
@@ -167,6 +176,7 @@ export function startApp(
             return after !== before ? { skill, shift: after } : null;
           },
           onRoundDone: (stars) => {
+            playStats.count('ronde_klaar');
             progressBefore = progress;
             progress = recordResult(progress, id, stars, round, mission.rounds.length);
             save();
@@ -187,7 +197,10 @@ export function startApp(
               ),
             );
           },
-          onQuit: () => goSelect(),
+          onQuit: () => {
+            playStats.count('gestopt');
+            goSelect();
+          },
           sound: (kind) => sound?.(kind),
         },
         resumeHere,

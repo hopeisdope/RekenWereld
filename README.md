@@ -9,7 +9,8 @@ Alles is te spelen zonder te kunnen lezen: grote knoppen, slepen of tikken, een 
 met springknoppen, voorbeelden die de uil voordoet en een wijzende hand.
 
 - Stack: TypeScript, Vite, HTML5 Canvas (wereld) + HTML/CSS (bediening), `localStorage`, PWA.
-- Geen backend: de app is een statische site op GitHub Pages.
+- Geen backend: de app is een statische site op GitHub Pages. Enige netwerkverzoek buiten de eigen
+  bestanden: anonieme speeltijd en tellers naar de eigen Home Assistant van de ouder (alleen live site).
 - Plan en architectuur: zie [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Vereisten
@@ -113,7 +114,8 @@ status bij de commit/PR, en GitHub stuurt standaard een e-mail naar wie de run s
 Op het startscherm zit linksboven een klein 👪-knopje. Houd de knop 2 seconden ingedrukt en
 beantwoord de keersom. Daar zie je per vaardigheid hoe het gaat, kun je het niveau per
 vaardigheid op makkelijker/automatisch/moeilijker zetten en de voortgang (bevestigd) wissen.
-Alles staat alleen op het apparaat; er is geen account of server.
+Alle voortgang staat alleen op het apparaat; er is geen account. Alleen anonieme speeltijd en
+tellers (missie, minuten, rondes) gaan naar de eigen Home Assistant van de ouder, zonder naam of ID.
 
 ## PWA, offline en updates
 
@@ -121,7 +123,8 @@ Alles staat alleen op het apparaat; er is geen account of server.
   blijven binnen `/RekenWereld/`. Iconen: 192, 512, maskable 512 en `apple-touch-icon` (180).
 - De service worker (Workbox, `generateSW`) precachet alle bestanden van de build (± 115 kB):
   HTML, JS, CSS, iconen en manifest. Opdrachten worden in de app gegenereerd, geluid via
-  Web Audio en spraak via lokale stemmen: er zijn geen andere bestanden of netwerkverzoeken.
+  Web Audio en spraak via lokale stemmen: er zijn geen andere bestanden of netwerkverzoeken,
+  behalve de speelstatistiek-beacon naar de Home Assistant van de ouder (alleen op de live site).
 - Na het eerste volledige bezoek start de app ook zonder internet (ook koud, na afsluiten).
 - Voortgang staat in `localStorage` (sleutel `rekenwereld:v1`), los van de cache van de
   service worker. Een update vervangt alleen de app-bestanden; oude caches van Workbox worden

@@ -74,7 +74,8 @@ en de e2e-uitkomsten die de hoofdagent heeft gedraaid. Controleer:
 - Slepen altijd met tik-alternatief; `reducedMotion()` gerespecteerd.
 - Adaptiviteit: drempels alleen in `ADAPTIVE_RULES`; nooit niveau of "beheerst" op één antwoord.
 - Geen tijdsdruk, geen strafpunten, altijd minstens één ster.
-- Geen externe netwerkverzoeken (CDN, fonts, analytics).
+- Geen externe netwerkverzoeken (CDN, fonts, analytics). Enige uitzondering: de speelstatistiek-beacon in
+  `presentation/playStats.ts` naar de Home Assistant van de ouder (alleen live site, niet onder webdriver).
 - Geen hardgecodeerde `/RekenWereld/`-paden (enige uitzondering: `presentation/portal.ts`).
 - Opslagschema gewijzigd = `SCHEMA_VERSION` omhoog + migratie in `src/storage/`.
 

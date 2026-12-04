@@ -151,7 +151,7 @@ export function parentScreen(
   showResetButton();
 
   const storageNotes = [
-    el('p', {}, 'Alle voortgang staat alleen op dit apparaat. Er is geen account, er gaat niets via internet en er worden geen namen bewaard.'),
+    el('p', {}, 'Alle voortgang staat alleen op dit apparaat. Er is geen account en er worden geen namen bewaard. Alleen anonieme speeltijd en tellers (welke missie, hoe lang, hoeveel rondes) gaan naar de eigen Home Assistant van de ouder, zonder naam of apparaat-ID, en alleen vanaf de live site.'),
     el('p', {}, 'Tip: zet de app op het beginscherm (deelknop → Zet op beginscherm). Anders kan Safari de gegevens wissen als de app 7 dagen niet gebruikt is.'),
     !storage.lastSaveOk ? el('p', { class: 'warning storage-warning' }, 'Opslaan lukt op dit moment niet (bijvoorbeeld privé-modus of volle opslag). Spelen kan gewoon, maar de voortgang wordt niet bewaard.') : null,
     storage.recovered === 'backup' ? el('p', { class: 'warning' }, 'De opgeslagen gegevens waren beschadigd; de vorige goede stand is teruggezet.') : null,

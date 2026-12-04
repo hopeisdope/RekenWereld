@@ -115,6 +115,7 @@ interface Scene { enter(): void; update(dt: number): void; render(ctx: CanvasRen
 7. Ouder-menu achter een eenvoudige poort (bv. ingedrukt houden) met "voortgang wissen".
 
 Niet in MVP: splitsen, patronen, vormen, meten, dagelijks leven, accounts, sync, analytics.
+(Later toegevoegd, 2026-12: anonieme speelstatistiek naar de eigen Home Assistant van de ouder, zie CLAUDE.md.)
 
 ### Acceptatiecriteria MVP
 
@@ -124,13 +125,14 @@ Niet in MVP: splitsen, patronen, vormen, meten, dagelijks leven, accounts, sync,
 - Voortgang blijft behouden na herstart van de app; corrupte opslag laat de app niet crashen.
 - In vliegtuigmodus start de geïnstalleerde app en is alles speelbaar.
 - Lighthouse PWA-installability-checks slagen; geen 404's in de netwerk-tab op de Pages-URL.
-- Geen netwerkverzoeken naar derden (privacy: geen trackers, geen externe fonts/CDN).
+- Geen netwerkverzoeken naar derden (privacy: geen trackers, geen externe fonts/CDN). Uitzondering
+  (2026-12): de speelstatistiek-beacon naar de eigen Home Assistant van de ouder.
 
 ## 5. Acceptatiecriteria fase 0 — status
 
 | Criterium | Status |
 |---|---|
-| Statische site, geen backend | ✅ alleen `dist/` met HTML/JS/CSS/afbeeldingen |
+| Statische site, geen backend (speelstatistiek gaat naar de eigen HA van de ouder) | ✅ alleen `dist/` met HTML/JS/CSS/afbeeldingen |
 | Productiebuild werkt onder subdirectory | ✅ lokaal geverifieerd: `npm run build:pages` → alle paden `/RekenWereld/…` |
 | Correcte paden voor afbeeldingen/scripts/stylesheets | ✅ geen 404's in headless Chromium op `localhost:4173/RekenWereld/` |
 | Manifest + SW passen bij de deploymentlocatie | ✅ SW-scope `…/RekenWereld/`; app laadt opnieuw in offline-modus (headless Chromium) |
