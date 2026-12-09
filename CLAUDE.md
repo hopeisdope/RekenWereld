@@ -87,7 +87,7 @@ npm run check                # lint + typecheck + tests + build, zoals CI
 - Mascotte altijd via `mascot()`/`setPose()` (SVG), niet via emoji.
 - Telbare voorwerpen moeten één ding per plaatje zijn: geen 🐾/👣 (twee afdrukken = dubbel tellen),
   geen 🪺 (nest met eieren);
-  voor pootjes `PAW`/`pawSvg()` uit `presentation/visuals.ts`.
+  voor pootjes `art('paw')` (getekende SVG `src/assets/art/paw.svg`, zie `DRAWN_ART`).
 - Nooit twee opdrachten na elkaar met hetzelfde getal (antwoord), ook niet voorbeeld → zelf
   proberen → eerste opdracht; geregeld in `missions/build.ts` en `missions/demos.ts`.
 - Nieuwe bedieningsvorm = `Interaction` (`presentation/interactions/types.ts`) met `hintTarget()`;

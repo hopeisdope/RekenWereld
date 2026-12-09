@@ -1,4 +1,4 @@
-import type { ArtId } from '../missions/art';
+import { isDrawnArt, type ArtId, type DrawnArtId } from '../missions/art';
 import { el } from './dom';
 
 /**
@@ -14,31 +14,14 @@ for (const [path, url] of Object.entries(FILES)) {
   URLS[name as ArtId] = url;
 }
 
-/** Eén pootafdruk (eigen SVG): het emoji 🐾 toont er twee, waardoor kinderen dubbel tellen. */
-const SVG_NS = 'http://www.w3.org/2000/svg';
-
-export function pawSvg(): SVGSVGElement {
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 40 40');
-  svg.setAttribute('class', 'paw-svg');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML =
-    '<ellipse cx="20" cy="27" rx="9.5" ry="8"/>' +
-    '<ellipse cx="9" cy="16" rx="4" ry="5" transform="rotate(-20 9 16)"/>' +
-    '<ellipse cx="16" cy="9" rx="4" ry="5.2" transform="rotate(-6 16 9)"/>' +
-    '<ellipse cx="24" cy="9" rx="4" ry="5.2" transform="rotate(6 24 9)"/>' +
-    '<ellipse cx="31" cy="16" rx="4" ry="5" transform="rotate(20 31 16)"/>';
-  return svg;
-}
-
-/** De huidige emoji (of eigen SVG) per plaatje; verdwijnt na de laatste batch. */
-const FALLBACK: Record<ArtId, string | (() => Element)> = {
+/**
+ * De huidige emoji per plaatje; verdwijnt na de laatste batch. Getekende plaatjes
+ * (`DRAWN_ART`) hebben altijd een bestand en dus geen emoji (🐾 toont twee afdrukken).
+ */
+const FALLBACK: Record<Exclude<ArtId, DrawnArtId>, string> = {
   'apple-red': '🍎',
   'apple-green': '🍏',
   stone: '🪨',
-  egg: '🥚',
-  paw: pawSvg, // één pootafdruk; het emoji 🐾 toont er twee
-  dot: '🔵',
   scale: '⚖️',
   'arrow-left': '⬅️',
   'arrow-right': '➡️',
@@ -94,13 +77,7 @@ export function art(id: ArtId, className = ''): Element {
     const img = el('img', { class: `art ${className}`.trim(), src: url, alt: '', 'aria-hidden': 'true', draggable: 'false', 'data-art': id });
     return img;
   }
-  const fallback = FALLBACK[id];
-  if (typeof fallback === 'function') {
-    const node = fallback();
-    node.setAttribute('data-art', id);
-    if (className) node.classList.add(className);
-    return node;
-  }
+  const fallback = isDrawnArt(id) ? '' : FALLBACK[id];
   return el('span', { class: `art-emoji ${className}`.trim(), 'aria-hidden': 'true', 'data-art': id }, fallback);
 }
 

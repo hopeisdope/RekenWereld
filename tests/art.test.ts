@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ART_IDS, isArtId } from '../src/missions/art';
+import { ART_IDS, DRAWN_ART, isArtId } from '../src/missions/art';
 import { getallenbos, missions } from '../src/missions/getallenbos';
 import { GETALLENBOS_MAP } from '../src/missions/map';
 
@@ -29,6 +29,10 @@ describe('plaatjes (PLAN_ART.md)', () => {
       expect(m, f).not.toBeNull();
       expect(isArtId(m![1]), f).toBe(true);
     }
+  });
+
+  it('getekende plaatjes (ei, poot, stip) hebben altijd een SVG-bestand', () => {
+    for (const id of DRAWN_ART) expect(files, id).toContain(`${id}.svg`);
   });
 
   it('budget: per bestand ≤ 40 KB, samen ≤ 1,5 MB (ook als de map nog leeg is)', () => {

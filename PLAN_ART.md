@@ -99,6 +99,12 @@ Tips bovenaan: één chat per batch, eerst het stijlblad uploaden, één afbeeld
   `inbox/` (de PNG's). Een bestaand bestand kan Claude niet overschrijven; vervangen = eerst
   verwijderen (met toestemming van de ouder).
 - **Batch 2** staat klaar in Dropbox (`batch-2.md`): groene appel, steen, weegschaal.
+- **Batch 2, deel Claude** (2026-12-09): verwerkscript `scripts/art.mjs` (`npm run art --
+  bestand.png`, met `--out map` om eerst te proberen), getoetst op appel en vos uit batch 1
+  (8 KB en 25 KB). Ei, stip en pootafdruk zijn getekende SVG's in `src/assets/art/`
+  (`DRAWN_ART` in `missions/art.ts`: altijd een bestand, geen emoji-reserve). Het nestje blijft
+  de inline-SVG `nestSvg()`. **Nog te doen:** PNG's van batch 2 ophalen, `npm run art`, appels
+  en steen inbouwen, screenshots (rood/groen, 9 px eieren).
 
 ## Aanleveren
 

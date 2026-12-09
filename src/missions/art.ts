@@ -19,3 +19,13 @@ export const ART_IDS = [
 export type ArtId = (typeof ART_IDS)[number];
 
 export const isArtId = (v: string): v is ArtId => (ART_IDS as readonly string[]).includes(v);
+
+/**
+ * Zelf getekende SVG's (in `src/assets/art/`), voor de kleinste telbare voorwerpen: scherper en
+ * kleiner dan een gegenereerd beeld. Ze hebben altijd een bestand, dus geen emoji-reserve.
+ */
+export const DRAWN_ART = ['egg', 'paw', 'dot'] as const satisfies readonly ArtId[];
+
+export type DrawnArtId = (typeof DRAWN_ART)[number];
+
+export const isDrawnArt = (v: ArtId): v is DrawnArtId => (DRAWN_ART as readonly string[]).includes(v);
