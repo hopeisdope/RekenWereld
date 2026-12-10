@@ -103,8 +103,11 @@ Tips bovenaan: één chat per batch, eerst het stijlblad uploaden, één afbeeld
   bestand.png`, met `--out map` om eerst te proberen), getoetst op appel en vos uit batch 1
   (8 KB en 25 KB). Ei, stip en pootafdruk zijn getekende SVG's in `src/assets/art/`
   (`DRAWN_ART` in `missions/art.ts`: altijd een bestand, geen emoji-reserve). Het nestje blijft
-  de inline-SVG `nestSvg()`. **Nog te doen:** PNG's van batch 2 ophalen, `npm run art`, appels
-  en steen inbouwen, screenshots (rood/groen, 9 px eieren).
+  de inline-SVG `nestSvg()`.
+- **Batch 2 ingebouwd** (2026-12-10): rode en groene appel, steen en weegschaal (zip in Dropbox
+  `inbox/rekenwereld-batch2.zip`), alle vier door `artcheck.py`, samen 31 KB. Groen: twee
+  blaadjes en ook in grijstinten duidelijk lichter. Kleine afwijkingen, geaccepteerd: steen heeft
+  lichte spikkels, weegschaal is koper/goud i.p.v. bruin hout. **Volgende:** batch 3 (kaart).
 
 ## Aanleveren
 

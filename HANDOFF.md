@@ -1,4 +1,4 @@
-# Handoff — 2026-12-09 (speelstatistiek live; illustraties: verwerkscript en SVG's ei/stip/poot)
+# Handoff — 2026-12-10 (speelstatistiek live; illustraties: batch 2 ingebouwd)
 
 Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEMENTATION_PLAN.md`.
 
@@ -18,8 +18,8 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
   in `src/assets/art/`, met de controle uit `artcheck.py`), SVG's voor ei/stip/poot/nest, appels
   als groep inbouwen, e2e + review per fase. Dropbox-bestanden ophalen: `download_link` + curl.
   **2026-12-09:** `scripts/art.mjs` (`npm run art -- [--out map] bestand.png`, sharp als
-  devDependency) en getekende SVG's ei/stip/poot (`DRAWN_ART`) zijn klaar. Batch 2 stond nog niet
-  in Dropbox: zodra groene appel, steen en weegschaal er zijn, ophalen, `npm run art`, inbouwen.
+  devDependency) en getekende SVG's ei/stip/poot (`DRAWN_ART`) zijn klaar. **2026-12-10:** batch 2
+  (appels, steen, weegschaal) ingebouwd. Volgende: `batch-3.md` (kaart) schrijven voor ChatGPT.
 - Fase 5 staat op `main`: voortgang per vaardigheid, adaptieve regels (`state/mastery.ts`),
   oudergedeelte (👪 op start → houden → keersom), opslag schema 2 met reservekopie en migratie.
 - Fase 4: start → wereldkaart → missie (3 rondes per missie) → eindscherm → kaart.
