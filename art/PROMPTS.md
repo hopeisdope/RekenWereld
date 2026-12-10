@@ -84,3 +84,11 @@ Staat voor ChatGPT in Dropbox als `/RekenWereld-art/batch-2.md`:
 - `scale.png`: balansweegschaal, één kant lager, lege schaaltjes.
 
 Ei, stip, pootafdruk en nestje tekent Claude als SVG (besluit 1: kleinste telbare dingen).
+
+---
+
+## Batch 3 — kaart
+
+Volledige opdracht: `art/batch-3.md` (staat voor ChatGPT in Dropbox als
+`/RekenWereld-art/batch-3.md`): mand met appels, kikker (recht van voren: ook het figuurtje op de
+getallenlijn), kip, loofboom, dennenboom, paddenstoel, bloem. Pootjes (SVG) en steen zijn er al.

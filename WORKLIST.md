@@ -15,8 +15,8 @@ Lees aan het begin van elke sessie; bijwerken wanneer iets klaar is of erbij kom
 ## Volgende
 
 - [ ] Grafiek vervangen: batch 0–2 live (telbare voorwerpen: appels, steen, weegschaal, en
-  SVG's ei/stip/poot). Volgende: batch 3 (kaart: missie-iconen, gebied, versiering, kikker);
-  opdracht `batch-3.md` voor ChatGPT nog schrijven. Zie `PLAN_ART.md` "Stand"
+  SVG's ei/stip/poot). Batch 3 (kaart: mand, kikker, kip, loofboom, den, paddenstoel, bloem):
+  opdracht `art/batch-3.md` klaar; wacht op de PNG's in Dropbox `inbox/`. Zie `PLAN_ART.md` "Stand"
 - [ ] Open punten uit BRUIKBAARHEID.md: sleep-voorwerpen/vakjes < 88 px (uitzondering vastleggen of
   indeling aanpassen), smalle stenen op de getallenlijn tot 20, lege vergelijk-knop bij 0
 - [ ] `e2e/nonreading.cjs` faalt soms bij ordenen in ronde 3 ("antwoord 1,2,3 niet goed"), slaagt bij

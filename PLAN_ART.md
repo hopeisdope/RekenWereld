@@ -108,6 +108,9 @@ Tips bovenaan: één chat per batch, eerst het stijlblad uploaden, één afbeeld
   `inbox/rekenwereld-batch2.zip`), alle vier door `artcheck.py`, samen 31 KB. Groen: twee
   blaadjes en ook in grijstinten duidelijk lichter. Kleine afwijkingen, geaccepteerd: steen heeft
   lichte spikkels, weegschaal is koper/goud i.p.v. bruin hout. **Volgende:** batch 3 (kaart).
+- **Batch 3 opdracht** (2026-12-10): `art/batch-3.md` (mand, kikker, kip, loofboom, den,
+  paddenstoel, bloem; pootjes en steen zijn er al). Kikker recht van voren, omdat hij op de
+  getallenlijn naar links en rechts springt. Inbouwen pas als alle zeven er zijn (per groep).
 
 ## Aanleveren
 

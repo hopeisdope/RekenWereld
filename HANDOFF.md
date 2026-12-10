@@ -19,7 +19,8 @@ Beknopte stand voor een nieuwe sessie. Details staan in `WORKLIST.md` en `IMPLEM
   als groep inbouwen, e2e + review per fase. Dropbox-bestanden ophalen: `download_link` + curl.
   **2026-12-09:** `scripts/art.mjs` (`npm run art -- [--out map] bestand.png`, sharp als
   devDependency) en getekende SVG's ei/stip/poot (`DRAWN_ART`) zijn klaar. **2026-12-10:** batch 2
-  (appels, steen, weegschaal) ingebouwd. Volgende: `batch-3.md` (kaart) schrijven voor ChatGPT.
+  (appels, steen, weegschaal) ingebouwd. `art/batch-3.md` (kaart) is geschreven; volgende: de
+  PNG's ophalen uit Dropbox `inbox/`, `npm run art`, inbouwen, e2e (`map.cjs`, `art.cjs`) + review.
 - Fase 5 staat op `main`: voortgang per vaardigheid, adaptieve regels (`state/mastery.ts`),
   oudergedeelte (👪 op start → houden → keersom), opslag schema 2 met reservekopie en migratie.
 - Fase 4: start → wereldkaart → missie (3 rondes per missie) → eindscherm → kaart.
